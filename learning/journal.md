@@ -15,3 +15,9 @@ Formato: data · o que aconteceu · o que funcionou / falhou · porquê · o que
 ## 2026-12-03 — Lighter Smart Money (08:34 Lisboa)
 - **As melhores wallets realizam cedo.** A #1 (`0x3a69…`) fechou os shorts de BTC e ETH após ~7–8% a favor, e a #2 (`0xd02c…`) fechou tudo e virou para um BTC long pequeno, enquanto as wallets de score baixo continuaram short. Lição: quando o topo do ranking fica flat ou faz flip, tratar o consenso restante como entrada tardia, não como confirmação.
 - **Cache da 0xArchive tem de ser refrescada antes de cada corrida.** O pipeline lê mark/funding/OI/livros da cache local; dados do dia anterior distorceriam a copiabilidade (o BTC caiu de ~59,7k para ~56,0k). Lição: recolher summary e orderbook na 0xArchive no início de cada corrida.
+
+## 2026-12-03 — Hyperliquid Smart Money (23:23 Lisboa)
+- **A corrida das 09:00 foi interrompida antes do commit.** O rastreio e as posições ficaram em disco às 09:44 Lisboa, mas a watchlist, os relatórios no GitHub e a Página não foram gravados. Lição: gravar `watchlist.json` e o commit no repositório como passo intermédio, não só no fim da corrida.
+- **O 0xArchive/gateway trunca respostas acima de ~20 KB**, mesmo com escrita para ficheiro. Livros grandes (`0x888e`, `0x5f94`) exigem páginas com `limit` baixo (ex. 8) ou fallback para a API pública da Hyperliquid, com a fonte etiquetada.
+- **`get_account_positions` com `venue=hyperliquid` não devolve posições HIP-3.** É preciso `venue=hip3` ou a clearinghouse da Hyperliquid com `dex=xyz`. Sem este passo, wallets ELITE parecem ter só o livro do núcleo.
+- **A API da Hyperliquid devolve 429 se o rastreio for demasiado largo.** Nesta corrida o universo ficou completo (80/80 candidatas) com orçamento de peso e backoff; na de 2 dez tinha parado nas 68. Lição: manter o orçamento e gravar fills de forma retomável.
