@@ -11,3 +11,7 @@ Formato: data · o que aconteceu · o que funcionou / falhou · porquê · o que
 - **Filtro MM/HFT por volume/equity e frequência.** Contas com volume a 30d / equity > 400× e PnL/volume baixo, ou com centenas/milhares de fills por dia, inflam o topo da leaderboard mas não são fonte de ideias utilizáveis. Lição: excluir por este critério antes de pontuar consistência.
 - **A API oficial da Lighter está atrás de um WAF.** Pedidos demasiado seguidos devolvem 405/429. Lição: intervalo de ~0,3 s entre pedidos, com backoff.
 - **Entradas tardias não são ideias frescas.** O short de ETH das wallets consistentes já ia +10,5% a favor da entrada média; o short de PUMP era uma posição antiga (~323 dias) e também já andava a favor. Lição: se o preço já capturou uma parte material do movimento, classificar como entrada tardia e não como setup acionável.
+
+## 2026-12-03 — Lighter Smart Money (08:34 Lisboa)
+- **As melhores wallets realizam cedo.** A #1 (`0x3a69…`) fechou os shorts de BTC e ETH após ~7–8% a favor, e a #2 (`0xd02c…`) fechou tudo e virou para um BTC long pequeno, enquanto as wallets de score baixo continuaram short. Lição: quando o topo do ranking fica flat ou faz flip, tratar o consenso restante como entrada tardia, não como confirmação.
+- **Cache da 0xArchive tem de ser refrescada antes de cada corrida.** O pipeline lê mark/funding/OI/livros da cache local; dados do dia anterior distorceriam a copiabilidade (o BTC caiu de ~59,7k para ~56,0k). Lição: recolher summary e orderbook na 0xArchive no início de cada corrida.
