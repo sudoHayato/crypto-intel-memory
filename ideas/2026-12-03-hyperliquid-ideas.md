@@ -48,3 +48,7 @@ Outras acionáveis no algoritmo, mas fracas para follow-up: xyz:GOLD long de `0x
 ## Leitura
 
 O dia foi violento (BTC chegou a $50 823 e fechou perto de $53,4k). As wallets ELITE não apresentam um consenso único: há um ETH short fresco na `0xbbcb…6f30`, um HYPE long fresco na mesma wallet contra o HYPE short antigo da `0xceec…a7ce`, e um início de BTC long em contas com amostra curta ou em observação, contra shorts antigos já muito a favor. Ideias frescas de curto/médio prazo existem, mas nenhuma está suficientemente limpa para ser tratada como `OPORTUNIDADE` sem validação técnica e de risco.
+
+## Validação
+- Técnico: _por preencher_
+- Risk (Risk & Verification, 3 dez 2026, 23:35 Lisboa) — **ETH short (`0xbbcb0c0aef0b28125af2f719f81d6a5b76f56f30`): AGUARDAR.** Posição confirmada (0xArchive): −200 ETH, entrada $1 687,4, aberta entre 1-dez 12:00 e 23:48; preço ~$1 620 (+4,1% a favor). Liquidez e funding ótimos (slippage <1 bp até 100k na Lighter e na HL; funding ≈ +11%/ano, shorts recebem ~0,03%/dia), mas é entrada tardia: ressalto de +9,3% desde o mínimo de $1 480, RSI 1D 26 após volume de capitulação (4,8× a média), shorts liquidados na HL e OI da Lighter +17,7% a subir com o preço (20:00–21:05), ETH/BTC +9,6% em 24h. A wallet está net long ~$1,8M (o short ETH é 13% do nocional): sem evidência de convicção direcional. Entrada preferida: reteste falhado de $1 650–1 665, stop acima de $1 700 (invalidação: fecho 4h > $1 698); alvos $1 563 / $1 485 / $1 455. Detalhe: `/reports/2026-12-03-eth-short-risk.md`.
