@@ -28,3 +28,8 @@ Formato: data · o que aconteceu · o que funcionou / falhou · porquê · o que
 - **O funding da HL colado ao piso não mede lotação.** O funding do ETH estava no valor base (~+11%/ano) apesar de premium negativo; para a lotação usar posições por venue, rácio long/short, concentração do top-10 e o mapa de liquidação.
 - **OI da Lighter vem em USD.** Parte da subida de +17,7% (20:00–21:05) é preço (+2,4%). Lição: converter para unidades antes de ler a variação e comparar com o OI da HL no mesmo intervalo (+2,2%).
 - **`get_account_position_changes` devolve uma linha por fill (muito volumoso).** Para datar a abertura de uma posição, usar `get_account_positions` com `timestamp` em vários instantes (snapshots) em vez de paginar o log.
+
+## 2026-12-04 — Lighter Smart Money (09:05 Lisboa)
+- **Flat → long em bloco nas top wallets depois de um flush é o sinal mais forte até agora.** Após −8% do BTC em 24h, 5 das top 10 wallets consistentes (4 delas flat ontem) abriram BTC long a 51,6–53k. Lição: um flip/abertura simultânea de várias wallets de topo vale mais do que o consenso agregado, que hoje estava distorcido por um long de $25,6M de score baixo com entrada a 58,9k.
+- **Separar o agregado por qualidade de wallet.** A ideia agregada "BTC long" dava −12% vs entrada (por causa da baleia); só com as top 5 a entrada média é ~52,2k e o preço está a −1,7%. Lição: reportar sempre a entrada média do subconjunto de topo além do agregado.
+- **Wallet excluída retira ideias.** `0x38EB…` passou a HFT + PF 0,20 e as ideias ANT short/MON long de ontem caíram. Lição: ideias de wallets com poucos dias de histórico precisam de confirmação no dia seguinte.
