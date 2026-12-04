@@ -74,4 +74,20 @@ Limitações: métricas sobre as últimas 3000 execuções por conta; só perps;
 
 **Fontes:** 0xArchive (Hyperliquid + Lighter: summary, candles 1D/1H/15m, OI, funding, liquidações, CVD, níveis de liquidação, orderbook; snapshot 08:57–08:58 Lisboa) e OKX BTC-USDT-SWAP (1W/1D/4H/1H/15m para EMA/RSI/MACD/ATR/VWAP, por a 0xArchive só ter 30 dias de histórico no plano atual).
 
-- Risk: _por preencher_
+- Risk (Risk & Verification, 4 dez 2026, 09:05 Lisboa, UTC+0) — relatório: `reports/2026-12-04-btc-long-risk.md`
+
+**Veredicto: AGUARDAR** (só leitura; convicção do auditor 70% de que não se deve entrar agora; long a mercado ~25%; setup condicional sweep+reclaim ~55%, juízo, não probabilidade estatística). Não é REJEITAR: dados críticos completos, liquidez excelente, RSI 1D 16,6 / F&G 6 e shorts lotados dão margem para bounce; mas a mercado o R:R é fraco e o stop <50k fica em cima de um cluster de liquidações.
+
+**Verificado:** 5 wallets long = $867k, entrada média ponderada $52 196, flip de #2 (short BTC −1,5 @ 60 572 em 02-dez) e funding +10,5%/ano (Lighter) / +10,95% (HL, piso) confirmados; liquidação da whale 0xcDC0… (500 BTC, isolada, entrada 58 951,6) = $47 779 (API oficial Lighter). **Não confirmado:** reforço de 4,5× do #1 (1→2,5 BTC = 2,5×).
+
+**Wallets:** todas abriram há <1 dia, estão em perda (−1,0% a −3,6%), com baixa alavancagem (nenhuma gera cascata); #1/#2/#4 são traders táticos (holding mediano 0,1–0,7 d), #3 tem BTC = 14,5% de um book long risco de $1,76M, #2 mantém ETH short como cobertura parcial, #10 só tem 2 ciclos de histórico. Top-100 da HL está net short (0,64): são minoria. Consenso fraco.
+
+**Cascata:** HL ≈$301M de longs a liquidar entre 50,1k e 47,0k (≈$504M até 44k) vs ≈$186M de shorts até 55,2k; Lighter ≈$35,6M de longs entre 46,7k–50,0k (72% a whale). CVD HL −$378M desde 03-dez; ETF −$4,70B em 12 sessões (11 de saída). Funding/basis negligenciáveis (perp ligeiramente abaixo do oráculo); OI HL +29% em 24h (shorts a entrar), OI Lighter −22%.
+
+**Liquidez:** excelente (Lighter 10k/50k/100k: compra 0,14/0,21/0,34 bp; venda 1,0/1,4/1,7 bp; HL ≤0,5 bp).
+
+**R:R a mercado (51 100):** stop 49 900 (0,37 ATR 1D = ruído) → 0,75 (52 000) / 2,11 (53 633) / 3,30 (55 055); stop 49 000 → 0,43 / 1,21 / 1,88.
+
+**Condição de entrada:** sweep de 50 092 (idealmente até ~49 000–49 600) com fecho 1H/4H de volta acima de 50 100 e CVD a virar positivo, stop abaixo do pavio (ex.: entrada 50 150, stop 49 000 → R:R 1,61 / 3,03 / 4,27 para 52 000 / 53 633 / 55 055); alternativa: fecho 4H acima de 52 200 com retest. Invalidação: fecho 4H < 49 000 (cluster) ou 1H < 50 000 sem reclaim. Sobre o Técnico: o Plano A (sweep a 47 300–48 300) coincide com a liquidação da whale a 47 779 e com $131M de longs do cluster de 47,0k — aceitável só com reclaim confirmado; o stop do Plano B (49 700) é só ~0,4 ATR 1D, ruído.
+
+**Limitações:** estatísticas das wallets vêm do rastreio interno (3 000 fills) e não foram re-verificadas; liquidação/equity da Lighter só pela API oficial (0xArchive devolve null); livro HL só 20 níveis; a whale tem $21M de margem livre e pode mover a liquidação. Convenção: o OI da HL soma os dois lados.
