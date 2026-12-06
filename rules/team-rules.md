@@ -1,6 +1,6 @@
 # Regras da equipa
 
-_Última atualização: 2026-12-02_
+_Última atualização: 2026-12-06_
 
 ## Segurança (inegociável)
 - Só leitura. Nenhum bot executa trades, movimenta fundos ou recebe private keys, seed phrases ou API keys.
@@ -17,11 +17,18 @@ _Última atualização: 2026-12-02_
 - Fora de âmbito: carry delta-neutro, yield em stables, empréstimos (Aave ou outros).
 - Sizing é da responsabilidade do utilizador (sem limite fixo imposto pela equipa).
 
-## Processo
-1. Smart money (Lighter/Hyperliquid) identifica wallets consistentes e os setups que estão a fazer. Fonte de ideias, não cópia direta.
-2. Technical Chart Analyst valida estrutura, entrada, invalidação e alvos.
-3. Risk & Verification valida liquidez, funding, lotação, squeeze e invalidação.
-4. Chief Analyst cruza tudo e decide.
+## Processo e owners (um owner por etapa, sem duplicação)
+1. **Geração de ideias:** Market Scanner (horário), Lighter Smart Money (diário, de manhã), Hyperliquid Smart Money (de 2 em 2 dias). Smart money é fonte de ideias, não cópia direta.
+2. **Validação técnica:** Technical Chart Analyst (estrutura, entrada com confirmação, stop, alvos, invalidação).
+3. **Veredicto de risco:** Risk & Verification (liquidez, funding, lotação, squeeze, tese vs hedge).
+4. **Síntese, veredicto final, status no ledger e apresentação ao utilizador:** Chief Analyst.
+- On-chain & Fundamental e Social & Sentiment só dão contexto a pedido.
+
+## Calibração permanente (2026-12-06)
+- **Default = KILL.** Só se apresenta call ao utilizador depois de validação Técnico + Risco e só se for de alta qualidade. Tudo o resto fica registado como `morto` ou `borderline`.
+- **Brief estruturado:** cada síntese tem três partes: (1) o que passou, (2) o que foi morto e porquê, (3) o que está em observação.
+- **Ledger:** `ideas/LEDGER.md` regista cada ideia relevante com status (`ideia` / `validado` / `borderline` / `morto`), evidência e lição quando aplicável. O Chief Analyst é o owner do status.
+- **Paper seletivo (leve):** se uma ideia de alta qualidade ou borderline não for executada pelo utilizador, pode registar-se uma nota mínima de "paper hypothetical" (entrada, invalidação, alvo estimado) no ledger, escrita pelo Chief Analyst ou pedida ao Risk. Sem rotina dedicada.
 
 ## Formato final
 - `OPORTUNIDADE` com todos os campos, ou exatamente `SEM OPORTUNIDADES SUFICIENTEMENTE FORTES.`
