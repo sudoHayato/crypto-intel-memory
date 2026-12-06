@@ -30,6 +30,11 @@ _Última atualização: 2026-12-06_
 - **Ledger:** `ideas/LEDGER.md` regista cada ideia relevante com status (`ideia` / `validado` / `borderline` / `morto`), evidência e lição quando aplicável. O Chief Analyst é o owner do status.
 - **Paper seletivo (leve):** se uma ideia de alta qualidade ou borderline não for executada pelo utilizador, pode registar-se uma nota mínima de "paper hypothetical" (entrada, invalidação, alvo estimado) no ledger, escrita pelo Chief Analyst ou pedida ao Risk. Sem rotina dedicada.
 
+## Comunicação entre bots (2026-12-06, para reduzir tokens)
+- Os especialistas enviam ao Chief Analyst só um resumo curto (4-6 linhas) + veredicto + link para o relatório completo no repositório.
+- O relatório completo nunca é colado no chat; o detalhe fica no repositório e é lido só quando necessário.
+- Coordenação, validação Técnico + Risco e decisão final não mudam. O ledger continua a ser a fonte de verdade.
+
 ## Formato final
 - `OPORTUNIDADE` com todos os campos, ou exatamente `SEM OPORTUNIDADES SUFICIENTEMENTE FORTES.`
 - Se o Risk rejeitar, nunca apresentar como aprovada.
