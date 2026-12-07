@@ -12,11 +12,11 @@ Owner do status: Chief Analyst. Datas e horas em hora de Lisboa.
 | 2026-12-07 | MU SHORT (convicção da origem 35%) | Lighter Smart Money | borderline | Não foi a Técnico nem a Risco; convicção baixa. Ver ideas/2026-12-07-lighter-smart-money.md | — |
 | 2026-12-07 | NVDA SHORT (borderline na origem) | Lighter Smart Money | borderline | Não foi a Técnico nem a Risco. Ver ideas/2026-12-07-lighter-smart-money.md | — |
 | 2026-12-07 | HYPE LONG (convicção da origem 30%) | Lighter Smart Money | borderline | Não foi a Técnico nem a Risco; convicção baixa. Ver ideas/2026-12-07-lighter-smart-money.md | — |
-| 2026-12-07 | STRK SHORT (wallet 0x888e…, IDEIA ACCIONÁVEL, prob. média) | Hyperliquid Smart Money | ideia | Não foi notificado ao Chief na corrida; ainda sem validação Técnico + Risco. Ver ficheiro de ideias HL de 2026-12-07 | — |
+| 2026-12-07 | STRK SHORT (wallet 0x888e…6d77, entrada média 0,0577, ~$1M) | Hyperliquid Smart Money | morto | Técnico (09:40): sem setup agora (30%); só condicional (Plano A reteste 0,062–0,066 50%). Risco (09:46): REJEITAR 75%. Preço 0,0560 já abaixo da entrada da wallet, a meio do range; sem stop usável (R:R 0,2–1,2, ATR 1h 8,8%); funding negativo há 5 dias, 49% do OI short nos 9 maiores, asks finos (squeeze); liquidez fraca (29 bp para $100k). Ver reports/2026-12-07-strk-validacao-tecnica.md e reports/2026-12-07-strk-short-risk.md | Uma wallet de elite sem stop e com horizonte de semanas não dá uma entrada para nós: a convicção dela não substitui uma invalidação próxima. Em short contra-tendência com funding negativo e shorts lotados, esperar rejeição confirmada. |
 
 ## Em observação (gatilhos para nova submissão, não são calls)
 - BTC: sweep e reclaim de 45 400–45 700 com fecho 1h acima de 46 000, CVD perp e spot ≥0 e stop abaixo de 45 300; ou fecho 4H acima de 47 340 com reteste de 46 800–47 000 e stop abaixo de 46 400.
-- STRK: watchlist do Scanner depois do blow-off; short HL de 7-dez registado acima como `ideia`.
+- STRK short: rejeição de 0,0650–0,0665 com fecho 1h abaixo de 0,0625 e stop em 0,0735; ou fecho 4H abaixo de 0,0522 com reteste falhado. Invalida com fecho 4H acima de 0,07275. Unlock a 15-dez a favor.
 
 ## Paper hypotheticals
 _Nenhum por agora. Só se regista para ideias de alta qualidade ou borderline que o utilizador decida não executar._
