@@ -67,3 +67,16 @@ Notas: "A favor +" = movimento desde a entrada na direção da wallet. Atividade
 - **Invalidação:** fecho 4H > 0,07275, ou máximo > 0,08167.
 - **Convicção:** agora 30% · Plano A 50% · Plano B 45%.
 - Relatório completo: [reports/2026-12-07-strk-validacao-tecnica.md](../reports/2026-12-07-strk-validacao-tecnica.md)
+
+## Validação de risco — STRK short (Risk & Verification, 7 dez 2026, ~09:45 Lisboa; fontes: 0xArchive + HL/Lighter públicas, Binance mirror, OKX)
+
+**Veredicto: REJEITAR (como formulado: seguir o short da wallet a mercado) — convicção do auditor 75%** (juízo, não probabilidade estatística; default = KILL).
+
+- **A entrada passou:** mark 0,0560 (HL 0,05597 · Lighter 0,05596 · Binance 0,05602 · OKX 0,05597), −4,6% vs 0,0587 da ideia e abaixo da média da wallet (0,0577); os 7,8 M de unidades que a wallet reforçou na hora do pico (07:00) entraram a 0,0651. Preço a meio do range 0,0522–0,0686.
+- **Sem invalidação utilizável:** a wallet não tem stop (liq. HL 0,197, +252%; conta unificada com ~US$3,1 M de colateral spot; STRK ≈ 0,27× equity). Stop estrutural 0,0695–0,0735 → R:R a mercado 0,2–1,2; stop curto 0,0610 ≈ 1× ATR 1h (ATR 1h 8,8%, 1D 15,6%).
+- **Tese, não hedge; averaging up:** livro = BTC long 40× (US$1,93 M) + este short (89% do notional short); escada de reforços 0,0394 → 0,0651 contra a tendência, em lucro só desde hoje; horizonte da wallet = semanas/meses (o short anterior durou ~12 meses). PF 8,6 não reproduzido (semanas recentes ✔; PF realizado de 6 sem. = 22).
+- **Squeeze/lotação:** funding negativo em 28/30 janelas de 4h (média −55%/ano; Lighter −134%/ano), asks finos (US$137k em +0,5%), OI dominado por ~15 contas (top-9 shorts = 49% do OI de um lado, 5 em perda de US$57–180k; wallet = 10,8%); catalisadores de subida (L1 testnet ≤45 d, Upbit) e só o unlock de 15-dez (127 M, 1,6%) a favor do short.
+- **Liquidez/custos:** HL spread 3,6 bp; slippage de venda US$50k 17 bp / US$100k 29 bp / US$250k 50 bp; Lighter (STRK listado, comissão 0, OI só ~US$0,69 M por lado, 1 conta = 64% do OI) US$50k 27 bp. Custo ida-e-volta ≈ 0,6% do notional.
+- **Re-submissão como ideia nova:** rejeição de 0,0650–0,0665 (1h fecha < 0,0625, CVD 1h negativo), stop 0,0735, R:R líquido ≥ 2 até 0,0466 (calc. 2,21); ou quebra 4h < 0,0522 com reteste falhado e stop < 0,0562. Invalida: fecho 4h > 0,07275.
+- **Owners:** Risk = veredicto (feito) · Technical Chart Analyst = níveis/gatilho · HL Smart Money = monitorização da wallet (sinal: cover > 25%) · Chief Analyst = decisão final/ledger (sugestão: `morto` como formulado).
+- Relatório completo: [reports/2026-12-07-strk-short-risk.md](../reports/2026-12-07-strk-short-risk.md)
