@@ -55,3 +55,15 @@ _Gerado a 7 dez 2026, ~09:15 hora de Lisboa (UTC+0). Fonte de ideias, não cópi
 | **SÓ OBSERVAR** | xyz:ANT | long | `0xed48b856…` (DADOS INSUFICIENTES) | 88.28 | 122.14 | 38.4% | N/D (> 90 d) | 0/0/0/0/0 · 0/0/0/0/0 | 0 a favor / 3 contra | long de reversão (entrada perto do mínimo de 14d) | $120.34M / $435.95M | posição aberta há mais de 90 dias (fora de curto/médio prazo) |
 
 Notas: "A favor +" = movimento desde a entrada na direção da wallet. Atividade = contagem de eventos (aberturas/fechos/flips/reforços/reduções) nas últimas 24h e 7d. Veredicto automático com ajustes manuais indicados nas notas.
+
+
+## Validação técnica — STRK short (7 dez 2026, 09:38 Lisboa)
+
+**Veredicto:** Sem short válido agora (~0,056). Fade de blow-off no 1H/4H, mas o preço está em suporte (fib 38–50%, VWAP do rip) e o R:R com stop correcto é fraco. Setup só condicional.
+
+- **Agora:** não short. Preço ~0,056; stop necessário 0,0735–0,0750 (acima de 0,07275 e ≥ 1× ATR 4H) → R:R aos primeiros alvos 0,2–0,9.
+- **Plano A (preferido):** short no reteste 0,062–0,066, stop 0,0735–0,0750, TPs 0,0555–0,0560 / 0,0519–0,0522 / 0,0474 / extensão 0,039. R:R (entrada 0,0645 / stop 0,0740) ≈ 0,89 / 1,33 / 1,80 / 2,68.
+- **Plano B:** fecho 4H abaixo de 0,0520 e reteste falhado, stop 0,0610, TPs 0,0474 / 0,0445 / 0,039 / 0,031–0,033.
+- **Invalidação:** fecho 4H > 0,07275, ou máximo > 0,08167.
+- **Convicção:** agora 30% · Plano A 50% · Plano B 45%.
+- Relatório completo: [reports/2026-12-07-strk-validacao-tecnica.md](../reports/2026-12-07-strk-validacao-tecnica.md)
