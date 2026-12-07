@@ -2,6 +2,10 @@
 
 _Gerado a 7 dez 2026, ~09:15 hora de Lisboa (UTC+0). Fonte de ideias, não cópia direta. Sem sizing nem limite de risco por trade. Preços e posições: 0xArchive (snapshot 7 dez ~08:45–09:01); fills: API pública Hyperliquid._
 
+## Controlo da corrida
+- **Chief Analyst notificado:** Sim, a 7 dez ~09:35 hora de Lisboa (STRK short, IDEIA ACCIONÁVEL de probabilidade média), após a nova regra de envio de todas as ideias accionáveis (alta e média).
+- **Candidatos analisados / total:** N/D nesta corrida (registo introduzido depois dela); a partir da próxima corrida fica registado aqui, com a lista dos que ficaram de fora.
+
 ## Veredicto resumido
 - **IDEIA ACCIONÁVEL (1): STRK short — wallet 0x888e000c… (ELITE CONSISTENTE).** Entrada média 0,0577 (zona 0,0393–0,068), preço 0,0587 (−1,6% vs entrada). Aberta 03/12 18:35; nas últimas 24h a wallet acrescentou 451 fills de venda (posição de $516k para $1,04M). Setup: fade de pump (STRK +98% em 7d, máximo de 0,0817 a 6/12 e fecho de volta a ~0,058). Liquidez: volume 24h $63,7M, OI ~$19M. Funding ligeiramente negativo (shorts pagam). Sem concordância de outra wallet consistente. **Qualidade:** wallet de topo e timing fresco, mas contra-tendência com range diário ~20% → probabilidade média, não alta.
 - ESPERAR MELHOR ENTRADA: xyz:ANT short 0x888e (wallet a reduzir, preço contra); BTC long 0xceec (ressalto ~+19% desde o mínimo; entrada da ELITE 0x888e em 41,1–44,9k); ETH short 0xfce0 (já correu 33%); xyz:ANT short 0xd2b2 (26% contra); xyz:JPY short 0x6041; xyz:GOLD long 0xbbcb (já correu 6,6%); XMR short 0xd2b2 (já correu 17%).
