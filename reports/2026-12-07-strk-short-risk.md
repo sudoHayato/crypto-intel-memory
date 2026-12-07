@@ -4,7 +4,7 @@ Só leitura. Nenhum trade executado. Sizing é decisão do utilizador (sem limit
 
 ## Veredicto: REJEITAR (o plano tal como formulado: seguir o short da wallet a mercado) — convicção do auditor 75%
 
-Convicção = juízo do auditor, não probabilidade estatística. Default = KILL. O short é líquido e a wallet é de qualidade, mas **não é um setup de alta probabilidade para um utilizador que tem de definir stop**: (1) **a entrada já passou** (preço 0,0560 vs 0,0587 da ideia, −4,6% em 1 h; o preço está agora abaixo da média da wallet, 0,0577, e os 7,8 M de unidades que ela adicionou entraram a 0,0651); (2) **a invalidação não existe de forma utilizável**: a wallet não tem stop (liq. HL 0,197 = +252%; colateral ~US$3,1 M em USDC na conta unificada), o stop estrutural fica acima de 0,0686 (+22–24%) e dá R:R 0,3–1,2, e um stop curto (0,0610) é ~1× ATR 1h numa moeda com ATR diário de 15,6%; (3) **estrutura de squeeze**: funding negativo há 5 dias (shorts a pagar, −30% a −160%/ano), livro de compra fino (US$137k em +0,5%), OI dominado por poucas baleias (top-9 shorts = 49% do OI de um lado, 5 deles em perda), catalisadores nos dois sentidos (L1 quântico/testnet ≤45 dias, Upbit hoje) e só um catalisador a favor (unlock de 15-dez, 1,6% do circulante). A ideia só volta como **ideia nova** com a condição da secção 7.
+Convicção = juízo do auditor, não probabilidade estatística. Default = KILL. O short é líquido e a wallet é de qualidade, mas **não é um setup de alta probabilidade para um utilizador que tem de definir stop**: (1) **a entrada já passou** (preço 0,0560 vs 0,0587 da ideia, −4,6% em 1 h; o preço está agora abaixo da média da wallet, 0,0577, e os 7,8 M de unidades que ela adicionou entraram a 0,0651); (2) **a invalidação não existe de forma utilizável**: a wallet não tem stop (liq. HL 0,197 = +252%; colateral ~US$3,1 M em USDC na conta unificada), o stop estrutural fica acima de 0,0686 (+24%) ou de 0,07275 (+31%, invalidação do Técnico) e dá R:R 0,2–1,2, e um stop curto (0,0610) é ~1× ATR 1h numa moeda com ATR diário de 15,6%; (3) **estrutura de squeeze**: funding negativo há 5 dias (shorts a pagar, −30% a −160%/ano), livro de compra fino (US$137k em +0,5%), OI dominado por poucas baleias (top-9 shorts = 49% do OI de um lado, 5 deles em perda), catalisadores nos dois sentidos (L1 quântico/testnet ≤45 dias, Upbit hoje) e só um catalisador a favor (unlock de 15-dez, 1,6% do circulante). A ideia só volta como **ideia nova** com a condição da secção 7.
 
 ## 1. Alegações verificadas
 
@@ -51,30 +51,33 @@ Convicção = juízo do auditor, não probabilidade estatística. Default = KILL
 
 - **Volatilidade extrema:** ATR14 15 m 4,4% · **1h 8,8% (0,00494)** · 4h 13,8% (0,0077) · **1D 15,6% (0,0087)**. RSI14: 15 m 42 · 1h 46 · 4h 57 · 1D 66. Preço +60% acima da SMA20 1D (0,0349).
 - **Estrutura:** base 0,0245–0,034 (11-22→12-04); impulso 12-05 20:00 → máximo 0,0817 (12-06 12:00); **máximo mais baixo 0,0686 (12-07 07:00, hora da Upbit)**; mínimos 0,0522 (12-07 02:00) e 0,0545 (12-06). O preço (0,0560) está **a meio do range 0,0522–0,0686**, sem estar numa resistência nem num suporte: pior local para um short. Retracções do impulso 0,0245→0,0817: 38,2% = 0,0600; 50% = 0,0533; 61,8% = 0,0466.
-- **Stop:** a invalidação lógica (acima do máximo mais baixo 0,0686 → 0,0695) está a +24% de 0,0560; um stop 0,0610 (acima de 12-07 05h) está a 0,5× ATR 4h / 1,0× ATR 1h — a vela das 07:00 sozinha andou 0,0587→0,0686. Stop no ruído.
+- **Stop:** a invalidação lógica está a +24% (acima do máximo mais baixo 0,0686 → 0,0695) ou a +31% (0,0735, acima do máximo OKX 0,07275, a do Técnico) de 0,0560; um stop 0,0610 (acima de 12-07 05h) está a 0,5× ATR 4h / 1,0× ATR 1h — a vela das 07:00 sozinha andou 0,0587→0,0686. Stop no ruído.
 - **CVD HL (0xArchive):** acumulado 12-03→hoje ≈ −US$0,3 M (4h) — sem tendência clara; hora 07:00 +US$1,47 M (compra agressiva no pico, onde a wallet vendeu) e 08:00–09:00 −US$0,5 M. Sem sinal de distribuição forte nem de esgotamento comprador.
 
 ## 6. R:R (gross e após custos ~0,6% do notional; funding incluído)
 
 | Plano | Entrada | Stop | Risco | T1 0,0522 | T2 0,0466 | T3 0,0394 |
 |---|---|---|---|---|---|---|
-| A. Seguir agora (a mercado), stop estrutural | 0,0560 | 0,0695 | 24,1% | **0,28** (líq. 0,25) | 0,70 (0,66) | 1,23 (1,18) |
-| A'. A mercado, stop curto | 0,0560 | 0,0610 | 8,9% | 0,76 (líq. 0,65) | 1,88 (1,70) | 3,32 (3,05) |
-| B. Reteste da zona de oferta 0,0630–0,0650 | 0,0640 | 0,0695 | 8,6% | 2,15 (líq. 1,94) | 3,16 (2,89) | 4,47 (4,12) |
+| A. Seguir agora (a mercado), stop do Técnico (invalidação 0,07275) | 0,0560 | 0,0735 | 31,2% | **0,22** (líq. 0,19) | 0,54 (0,51) | 0,95 (0,91) |
+| A2. A mercado, stop acima do máx. inferior 0,0686 | 0,0560 | 0,0695 | 24,1% | **0,28** (líq. 0,25) | 0,70 (0,66) | 1,23 (1,18) |
+| A'. A mercado, stop curto (no ruído) | 0,0560 | 0,0610 | 8,9% | 0,76 (líq. 0,65) | 1,88 (1,70) | 3,32 (3,05) |
+| B. Reteste da oferta, stop do Técnico | 0,0640 | 0,0735 | 14,8% | 1,24 (líq. 1,15) | 1,83 (1,72) | 2,59 (2,45) |
+| B+. Reteste alto 0,0650–0,0665, stop do Técnico | 0,0655 | 0,0735 | 12,2% | 1,66 (líq. 1,54) | 2,36 (2,21) | 3,26 (3,06) |
+| B2. Reteste, stop apertado 0,0695 (só 0,18× ATR 1h acima do máx. 0,0686: zona de caça-stops) | 0,0640 | 0,0695 | 8,6% | 2,15 (líq. 1,94) | 3,16 (2,89) | 4,47 (4,12) |
 | C. Quebra 0,0522 + reteste falhado | 0,0525 | 0,0562 | 7,0% | n/a (já abaixo) | 1,59 (líq. 1,39) | 3,54 (líq. 3,18) |
 
-Nota: R:R líquido = (ganho − 0,6%) ÷ (risco + 0,6%). C: entrada 0,0525, stop 0,0562 (0,0037 de risco), alvos 0,0466 e 0,0394; só válido após fecho 1h/4h abaixo de 0,0522 com CVD negativo. Plano A é o que a ideia propõe na prática (entrada na wallet): R:R 0,28 / 0,76 não aguenta custos nem ruído. Plano B tem R:R aceitável mas exige subir +14% (≈1 ATR 4h) antes de qualquer trade.
+R:R líquido = (ganho − 0,6%) ÷ (risco + 0,6%). **O plano A (o que a ideia implica) tem R:R 0,2–0,9 e não aguenta custos nem ruído.** Os planos B só atingem R:R líquido ≥ 2 até T2 com entrada ≥ ~0,065 (B+) ou com stop apertado (B2), que é o stop mais provável de ser apanhado: o R:R “bom” do B2 é ilusório. C exige quebra confirmada e alvo longe (0,0466). Os níveis e stops 0,0735–0,0750 vêm do Técnico (owner dos níveis); aqui só medi R:R, ruído e risco.
 
 ## 7. Condições de re-submissão (como ideia nova, Técnico + Risco)
 
-- **B (preferido):** rejeição de 0,0630–0,0650 (1h fecha de volta abaixo de 0,0625 depois de varrer a zona, wick > 0,0630, CVD 1h a virar negativo) → short 0,0640, stop acima de 0,0695 (fecho 1h), R:R líquido ≥ 2 com overshoot de stop. P(preenchimento) estimada 30–35% em 24–48 h (ATR 4h 13,8%; juízo, não backtest).
-- **C:** fecho 4h < 0,0522 e reteste 0,0522–0,0535 a falhar, stop < 0,0562.
-- **Mortas/invalidam:** fecho 1h > 0,0695; ou OI a subir com preço > 0,0686 e funding a ficar mais negativo que −0,0100%/h (4.ª onda de squeeze).
+- **B+ (preferido):** rejeição da zona 0,0650–0,0665 (varre a zona, 1h fecha de volta abaixo de 0,0625, CVD 1h a virar negativo) → short ~0,0655, stop 0,0735 (acima da invalidação do Técnico; fecho 1h), R:R líquido ≥ 2 até T2 (calculado 2,21). Entradas mais baixas (0,0640 com stop 0,0735) dão só 1,72 até T2 → não passam. P(preenchimento ≥0,065) ≈ 20–25% em 24–48 h (+16% = ~1,2× ATR 4h; juízo, não backtest).
+- **C:** fecho 4h < 0,0522 e reteste 0,0522–0,0535 a falhar, stop < 0,0562 (Técnico propõe stop 0,0610: R:R até 0,0466 cai para ~1,0; não passa).
+- **Mortas/invalidam:** fecho 4h > 0,07275 (Técnico) ou máximo > 0,0817; ou OI a subir com preço > 0,0686 e funding a ficar mais negativo que −0,0100%/h (4.ª onda de squeeze).
 - Não conta como confirmação adicional a wallet reforçar: já está provado que ela reforça contra a tendência.
 
 ## 8. Owners (um owner por etapa)
 
-- **Risk & Verification** = este veredicto (feito). **Technical Chart Analyst** = gatilho/níveis de B ou C (a sua validação, reports/2026-12-07-strk-validacao-tecnica.md, chega a conclusão compatível: sem short válido agora, plano A = reteste 0,062–0,066 ≈ o meu B; não refiz os níveis dele, só verifiquei R:R, stop vs ruído e risco). Complemento do Risco que o relatório técnico não tem: conta unificada com ~US$3,1 M de colateral spot (liq. 0,197), concentração do OI por conta, histórico de averaging up e fills. **HL Smart Money** = monitorização da wallet (fills, redução/cover; sinal útil: wallet a cobrir > 25% da posição). **Chief Analyst** = decisão final e estado no ledger (sugestão: `morto` como formulado; `borderline` só se Técnico validar B).
+- **Risk & Verification** = este veredicto (feito). **Technical Chart Analyst** = gatilho/níveis de B ou C (a sua validação, reports/2026-12-07-strk-validacao-tecnica.md, chega a conclusão compatível: sem short válido agora, plano A = reteste 0,062–0,066 ≈ o meu B/B+; não refiz os níveis dele, só verifiquei R:R, stop vs ruído e risco). Complemento do Risco que o relatório técnico não tem: conta unificada com ~US$3,1 M de colateral spot (liq. 0,197), concentração do OI por conta, histórico de averaging up e fills. **HL Smart Money** = monitorização da wallet (fills, redução/cover; sinal útil: wallet a cobrir > 25% da posição). **Chief Analyst** = decisão final e estado no ledger (sugestão: `morto` como formulado; `borderline` só se Técnico validar B).
 
 ## 9. Limitações
 
