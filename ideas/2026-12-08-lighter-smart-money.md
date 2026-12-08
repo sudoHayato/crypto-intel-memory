@@ -21,5 +21,5 @@ Veredicto do dia: **1 CANDIDATA (borderline-alta): BTC short.** Chief Analyst no
 **Mantém-se:** livro longo de #4 (BTC/ETH/NVDA/AMD/INTC/US100/US10Y); NEAR/HYPE/LIT long de #7; BTC short antigo de #6.
 
 ## Validação
-- Técnico: pedido via Chief Analyst para o BTC short (estrutura após rally 45,2k → 48,4k e recuo para 47,4k; entrada com confirmação, stop, alvos).
+- Técnico (8 dez, 08:58 Lisboa): **não entrar agora (~47,9k); esperar o ressalto à zona 48 951–50 819 com rejeição 1H/4H, stop 52 200.** O BTC não chegou à zona (máx. 48 747 em 7 dez 09:00) e está no meio do intervalo 46,5–48,7k; os gatilhos long continuam vivos (nenhum fecho 4H < 46 000). Short agora com stop 52 200: R:R 0,80 / 1,65. Na zona, stop 52 200, TPs 46 700 / 44 477 / 40 798 — R:R a 49 885: 1,38 / 2,34 / 3,93. Convicção: agora 25% · zona 50%. Relatório: [reports/2026-12-08-btc-validacao-tecnica.md](../reports/2026-12-08-btc-validacao-tecnica.md)
 - Risk & Verification: por preencher (consenso dividido; #2 com só 5 ciclos).
