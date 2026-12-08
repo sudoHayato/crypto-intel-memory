@@ -79,5 +79,8 @@ Custos (pts): taxas HL 43 (0,09%), slippage ida-e-volta 10 (~2 bp), overshoot do
 - **Invalida a ideia de short:** fecho 4h > 48 750 (higher high do range; os shorts passam a ser contra-tendência com $152M de combustível acima) ou fecho diário < 46 535 sem reteste (então só A/B acima).
 - Em qualquer caso: R:R líquido ≥ 1,5 depois de taxas, slippage, overshoot e funding; pós-Fed (quarta 19h) se o setup for A, pós-CPI se for B.
 
+## 10b. Cruzamento com a validação técnica (owner: Technical Chart Analyst; não duplicado)
+O Técnico (08:58) também diz **não entrar agora**: esperar ressalto à zona 48 951–50 819 com rejeição 1H/4H, stop 52 200, TPs 46 700 / 44 477 / 40 798 (`reports/2026-12-08-btc-validacao-tecnica.md`). Convergência: entrada a mercado = não. Nota de risco sobre essa alternativa (cálculo meu, níveis do Técnico): entrada 49 885, stop 52 200 (risco 2 315 pts = 4,6%, 0,6× ATR 1D), custos HL ≈55 + overshoot 75 + funding +26 → R:R líquido **T1 46 700: 1,29 (<1,5); T2 44 477: 2,20; T3 40 798: 3,7**. É a mesma zona que rejeitei a 07-dez (70%): só passa com rejeição confirmada e com o combustível acima (≈$25M a 49,6–49,9k e $39M a 51,56k) já consumido ou invalidado; stop 52 200 fica logo acima do cluster 51 561 ($39M) e dentro de 52,0–52,8k (≈$17,6M).
+
 ## 11. Dados para auditoria
 HL 1h/4h/1D ATR14: 501 / 1 330 / 3 877; Binance 1h ATR14 472, ATR24 591; HL funding 72h média +0,00109%/h (mín −0,00048%/h, máx +0,00125%/h); Lighter orderBookDetails BTC: mark 47 793,2, taker/maker fee 0, OI USD $182M (duas pontas), vol 24h $1,10B, intervalo 24h 46 058,7–48 750; OKX BTC-USDT-SWAP last 47 937,5, funding actual −0,00112% (8h), OI 33 790 BTC.
