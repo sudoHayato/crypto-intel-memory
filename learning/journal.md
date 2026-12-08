@@ -96,3 +96,9 @@ Formato: data · o que aconteceu · o que funcionou / falhou · porquê · o que
 ## 2026-12-08 — Lighter Smart Money (08:29 Lisboa; fontes: 0xArchive + API oficial Lighter)
 - **Agregar por mercado esconde sinais frescos.** O pipeline classificou "BTC short" como NÃO (score 41) porque juntou shorts antigos (@ 56–76k, já +19% a favor) com duas aberturas novas das wallets #1 e #2 no preço atual. Lição: ler sempre as posições por wallet e separar aberturas <48 h das posições herdadas antes de matar uma ideia.
 - **Flip coordenado das melhores wallets após realizar lucro** (BTC long fechado → short no mesmo nível) é um sinal mais forte do que uma abertura isolada, mas continua a precisar de validação técnica; registar o resultado para calibrar.
+
+## 2026-12-08 (tarde) — Lighter Smart Money (18:56 Lisboa; fontes: 0xArchive + API oficial Lighter)
+- **Uma wallet de topo a somar ao short (`0x3a6964…` 1,5 → 2,0 BTC) não torna o setup copiável.** O Risk rejeitou a entrada a mercado de manhã por R:R líquido <1,5 e eventos (Fed/CPI); à tarde o preço não mudou e as condições de re-submissão não se verificaram. Lição: reforço de posição das wallets ≠ nova entrada válida; o gatilho é o do Risk/Técnico, não o dos fills.
+- **A 1.ª ideia nova do dia (BNB short) vem de uma wallet com 1 ciclo fechado e WR 100% n/s**: manter em observação até haver amostra; wallets com <5 ciclos entram no top 10 por score mas não bastam como sinal único.
+- **0xArchive devolve resumo sem mark/funding para alguns mercados TradFi (SNDK)**: marcar funding n/d e usar `orderBookDetails` da API oficial para o preço.
+- **O repositório está legível sem autenticação** (`git ls-remote` e raw do GitHub responderam 200 sem credenciais) apesar de assumido como privado: confirmar a visibilidade nas definições do repo.
