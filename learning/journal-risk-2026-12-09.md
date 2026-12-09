@@ -11,3 +11,7 @@
 ## 2026-12-09 — Risk & Verification (~22:07 Lisboa; RV-13 BTC LONG do Market Scanner 22:10) — AGUARDAR 75% / 75%
 - **O R:R do Scanner era bruto.** Toque 49 150 / stop 48 350: bruto 1,88/3,19, mas líquido com taker 0,045%×2, slippage e overshoot de 0,2% = **1,36/2,40**; confirmação 50 950 / 50 100 = **1,24/2,36**. Lição: recalcular sempre o R:R líquido com custos e overshoot antes de aceitar um "R:R líquido" declarado; a diferença muda o veredicto.
 - **Ordens limite deixadas durante a noite são executadas na vela macro.** A limite em 49 150 pode encher no CPI (10/12 13:30) e o stop 48 350 ser atingido na mesma hora (vela da Fed 19:00 = 1 872 pts). Lição: gatilhos de toque só ficam ativos depois de fechar a vela do evento.
+
+## 2026-12-09 — Risk & Verification (~23:10 Lisboa; HYPE LONG 23:10, parâmetros corrigidos do Técnico) — AGUARDAR 70% / 75%
+- **Um gatilho de fecho acima da zona não dá uma entrada dentro da zona.** Toque HYPE: entrada declarada 61,45, mas o gatilho é um fecho 15m > 61,6; o fill realista é ≥ 61,6 e o T1 líquido cai de 1,75 para 1,42. Lição: calcular o R:R com o preço a que se entra depois do gatilho, ou exigir um reteste com limite (≤ 61,50 → 1,57).
+- **Um stop pode passar o ATR e mesmo assim ficar dentro da estrutura.** Confirmação: stop 63,7 = 1,10× ATR 1h, mas acima dos mínimos 63,0–63,1 e do cluster de longs 63,05; T1 líquido 1,28–1,47 e convicção do Técnico 25%. Lição: verificar as três condições do stop (estrutura, clusters, ATR) separadamente.
