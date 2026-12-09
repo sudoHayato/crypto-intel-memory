@@ -40,7 +40,7 @@ _Última atualização: 2026-12-09_
 - **Ledger:** `ideas/LEDGER.md` regista cada ideia relevante com status (`ideia` / `validado` / `borderline` / `morto`), evidência e lição quando aplicável. O Chief Analyst é o owner do status.
 - **Paper seletivo (leve):** se uma ideia de alta qualidade ou borderline não for executada pelo utilizador, pode registar-se uma nota mínima de "paper hypothetical" (entrada, invalidação, alvo estimado) no ledger, escrita pelo Chief Analyst ou pedida ao Risk. Sem rotina dedicada.
 
-## Ajustes de filtros (aprovados pelo utilizador a 2026-12-09)
+## Ajustes de filtros (aprovados pelo utilizador a 2026-12-09; D revisto no mesmo dia)
 Motivo: o post-mortem de 9/12 mostrou 4 de 8 kills certos, 3 errados (ETH short 3/12, BTC long em reteste 6/12 com stop curto, STRK short) e gatilhos em observação que dispararam sem alerta (BTC long 7/12, STRK 8/12).
 
 **A) Vigia de gatilhos de hora a hora.** Todo o gatilho em "Em observação" tem de ser objetivo e verificável em velas fechadas: ativo, direção, condição, entrada, stop, alvos, invalidação e janela temporal. Quando um gatilho pré-validado por Técnico + Risco dispara e a entrada continua alcançável, o Chief Analyst apresenta-o ao utilizador logo, como call com o plano já validado; só pede uma revalidação rápida (≤10 min) se o contexto mudou materialmente (funding, liquidações, evento macro).
@@ -49,7 +49,9 @@ Motivo: o post-mortem de 9/12 mostrou 4 de 8 kills certos, 3 errados (ETH short 
 
 **C) Setups de tendência.** O Market Scanner procura ativamente, em cada scan, quebras e rompimentos com reteste a favor da tendência (breakdown + reteste falhado para shorts, breakout + reteste aguentado para longs) em BTC, ETH, HYPE, SOL e nos maiores movimentos do dia na HL e na Lighter, e não só reversões. Cada ideia vem com entrada, stop (regra B), alvos e R:R. Exemplo do que se perdeu: 4/12, quebra de 50,1k no 1h e reteste falhado (R:R >5).
 
-**D) Limiares.** Uma ideia passa se tiver: R:R líquido ≥1,5 no primeiro alvo e ≥2,5 no segundo, probabilidade estimada ≥40%, e stop conforme a regra B. Eventos macro (Fed, CPI, NFP): não entrar antes do evento, mas os gatilhos ficam ativos logo depois da vela do evento fechar, sem bloquear o dia todo. A convicção em % continua obrigatória em cada call; o sizing continua a ser do utilizador.
+**D) Limiares.** Uma ideia passa se tiver: R:R líquido ≥1,5 no primeiro alvo e ≥2,5 no segundo, probabilidade estimada ≥30–35% (**ajuste temporário aprovado pelo utilizador a 2026-12-09 ~21:30; antes era ≥40%**), e stop conforme a regra B. O R:R não desce. Ideias com probabilidade entre 30% e 40% apresentam-se com essa probabilidade indicada claramente e convicção ajustada; abaixo de 30% não passam. Eventos macro (Fed, CPI, NFP): não entrar antes do evento, mas os gatilhos ficam ativos logo depois da vela do evento fechar, sem bloquear o dia todo. A convicção em % continua obrigatória em cada call; o sizing continua a ser do utilizador.
+
+**E) Formato das calls (2026-12-09).** Cada call inclui: (1) plano de saídas parciais (ex.: 50% no T1 e stop para o preço de entrada); (2) as duas formas de entrada, no toque da zona e após fecho de confirmação, com o R:R de cada uma. Não se prescrevem percentagens de caixa nem sizing. O Chief Analyst é proativo: avisa quando um gatilho está perto ou dispara e não mata por defeito ideias que cumprem os limiares de D.
 
 ## Comunicação entre bots (2026-12-06, para reduzir tokens)
 - Os especialistas enviam ao Chief Analyst só um resumo curto (4-6 linhas) + veredicto + link para o relatório completo no repositório.
