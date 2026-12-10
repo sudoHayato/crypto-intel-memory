@@ -3,7 +3,7 @@
 Snapshot: 10/12/2026 ~23:05 Lisboa (UTC+0). Fontes: 0xArchive (Hyperliquid e Lighter: velas, OI, funding, CVD, liquidações, níveis de liquidação, livro), OKX BTC-USDT-SWAP (ATR, EMA), reports/2026-12-10-2310-btc-setup.md. Não é aconselhamento financeiro.
 
 ## Veredicto
-**Condicional, só no toque e só a 47 250** (topo da zona proposta). O resto da zona 47 150–47 250 não cumpre o R:R. Stop corrigido para 47 800 (acima do máximo de 18:00, 47 713, e do cluster de shorts 47 791). T1 46 300 e T2 45 600 mantêm-se. A confirmação (fecho 1h < 47 100) falha o R:R. Convccão 35%.
+**Condicional, só no toque e só a 47 250** (topo da zona proposta). O resto da zona 47 150–47 250 não cumpre o R:R. Stop corrigido para 47 800 (acima do máximo de 18:00, 47 713, e do cluster de shorts 47 791). T1 46 300 e T2 45 600 mantêm-se. A confirmação (fecho 1h < 47 100) falha o R:R. Convicção 35%.
 
 ## Dados (snapshot ~23:05 Lisboa)
 - Preço: HL mark 46 973; livro HL mid 46 947,5; OKX 46 948; Lighter mark 46 906.
