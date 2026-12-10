@@ -55,7 +55,7 @@ Limiares: ≥1,5 no T1 e ≥2,5 no T2.
 
 ## Gatilho corrigido
 - **Ativo / direção:** BTC short (HL).
-- **Condição:** depois do fecho da vela das 14:00 de 10/12 (pós-CPI), ressalto até à zona 48 250–48 350 (suporte 48 350 quebrado) sem fecho 1h acima de 48 800.
+- **Condição:** depois das 14:00 de 10/12 (fecho da vela 1h das 13:00, a do CPI) (pós-CPI), ressalto até à zona 48 250–48 350 (suporte 48 350 quebrado) sem fecho 1h acima de 48 800.
 - **Entrada:** limite short 48 250–48 350 (não abaixo de 48 250).
 - **Stop:** 49 000.
 - **Alvos:** T1 47 000 (sair 50%, mover stop para a entrada); T2 46 200.
