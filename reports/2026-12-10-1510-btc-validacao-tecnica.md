@@ -3,7 +3,7 @@
 Snapshot: 10/12/2026 ~15:09–15:10 Lisboa (UTC+0). Fontes: 0xArchive (Hyperliquid e Lighter: velas, OI, funding, CVD, liquidações, níveis de liquidação, livro), OKX BTC-USDT-SWAP (ATR), reports/2026-12-10-1510-btc-setup.md. Não é aconselhamento financeiro.
 
 ## Veredicto
-**Condicional, só no toque, na metade superior da zona (48 000–48 050).** Stop corrigido para 48 900 (acima do máximo pós-CPI 48 777 e do cluster de shorts 48 851). T1 corrigido para 46 600 (antes do cluster de longs 46,4–46,6k); T2 45 600 mantém-se, mas está dentro da base 45,5–46,2k. A entrada por confirmação (fecho 1h < 47 800) falha o R:R. Convicção 33%.
+**Condicional, só no toque, com limite a 48 050 (a 48 000 o R:R ao T1 é 1,46 e falha).** Stop corrigido para 48 900 (acima do máximo pós-CPI 48 777 e do cluster de shorts 48 851). T1 corrigido para 46 600 (antes do cluster de longs 46,4–46,6k); T2 45 600 mantém-se, mas está dentro da base 45,5–46,2k. A entrada por confirmação (fecho 1h < 47 800) falha o R:R. Convicção 33%.
 
 ## Dados (snapshot ~15:09 Lisboa)
 - Preço: HL mark 47 454 (15:09); livro HL mid 47 609,5 (15:10); OKX 47 662; Lighter mark 47 568.
@@ -44,7 +44,7 @@ Limiares: ≥1,5 no T1 e ≥2,5 no T2.
 - Confirmação: falha em todos os casos. Retirar.
 
 ## 4. Modo preferido
-**Toque**, limitado a 48 000–48 050, stop 48 900, T1 46 600, T2 45 600.
+**Toque**, limite a 48 050, stop 48 900, T1 46 600, T2 45 600.
 
 ## Reconciliação com setups armados
 - **RV-17 B (confirmação ~47 850, stop 48 600, T1 46 300, T2 45 500):** o máximo 48 777 foi na vela 13:00, antes do fecho 14:00 (47 850) que confirmou o gatilho. Depois disso o máximo foi 47 956, abaixo de 48 600: **não foi stopado**. Se a entrada era no fecho 14:00 (~47 850), **foi acionada**; se era limite a 47 850, a vela 15:00 (máx 47 956) também a encheria. R:R líquido com stop 48 600: 1,94 / 2,96. O stop 48 600 fica abaixo do máximo 48 777 — estruturalmente fraco; se ainda não preenchido, alinhar com 48 900 (aí R:R 1,40 / 2,14, falha).
@@ -55,10 +55,10 @@ Limiares: ≥1,5 no T1 e ≥2,5 no T2.
 ## Gatilho corrigido
 - **Ativo / direção:** BTC short (HL).
 - **Condição:** reteste do suporte perdido 47 900, com rejeição na zona 48 000–48 050.
-- **Entrada:** limite short 48 000–48 050.
+- **Entrada:** limite short 48 050 (a 48 000 falha o R:R mínimo no T1).
 - **Stop:** 48 900.
 - **Alvos:** T1 46 600 (sair 50%, mover stop para a entrada); T2 45 600.
 - **Invalidação:** fecho 1h acima de 48 800 antes da entrada; stop 48 900 depois.
-- **Janela:** 10/12 a partir do fecho da vela 14:00 → 11/12 14:00 Lisboa.
+- **Janela:** 10/12 a partir da vela das 14:00 (pós-CPI) → 11/12 14:00 Lisboa.
 - **Sem entrada por confirmação.**
 - **Probabilidade / convicção:** 33%.
