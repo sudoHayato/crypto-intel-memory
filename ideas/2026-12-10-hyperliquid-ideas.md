@@ -54,3 +54,13 @@ _Gerado a 10 dez 2026, ~09:45 hora de Lisboa (UTC+0). Só leitura. Smart money =
 | **SÓ OBSERVAR** | xyz:ANT | long | `0xed48b856…` (DADOS INSUFICIENTES) | 88.28 | 118.90 | 34.7% | N/D (> 90 d) | 0/0/0/0/0 · 0/0/0/0/69 | 0 a favor / 2 contra | long de reversão (entrada perto do mínimo de 14d) | $292.19M / $395.57M | posição aberta há mais de 90 dias (fora de curto/médio prazo) |
 
 Notas: "A favor +" = movimento desde a entrada na direção da wallet. Atividade = contagem de eventos (aberturas/fechos/flips/reforços/reduções) nas últimas 24h e 7d. Veredicto automático com ajustes indicados nas notas.
+
+## Validação Risk & Verification (RV-18, 2026-12-10 ~09:40 Lisboa) — xyz:ANT short (wallet 0xbbcb0c0a…)
+- **Subjacente não cripto:** xyz:ANT segue a ação da Anthropic (Nasdaq: ANT, IPO 19/11). Fica fora do foco de perps cripto do utilizador; o utilizador foi questionado.
+- **Setup do Technical (limite 121,2–121,4 após rejeição com pavio + fecho 1h < 120,5; stop 125,30; T1 113,5; T2 110,5; cancelar com fecho 4h > 123; janela 10/12 15:00 → 11/12 21:00): CORRIGIR (≥30%, não confirmado) / AGUARDAR (≥40%), convicção 70%.** Probabilidade ~30% (27–35%). Tese/mercado aceitáveis: vol 24h $291M, OI $397M, spread 1,7 bps.
+- **R:R líquido, overshoot 0,2%:** modelo real HIP-3 (maker 0,003% na entrada/alvos, taker 0,009% + 5 bps no stop) 1,74–1,87 / 2,41–2,58; convenção da casa 1,60–1,72 / 2,25–2,39. O "1,82–1,96 / 2,54–2,71" do Technical é sem overshoot. Com gap de 1%: 1,42–1,51 / 1,97–2,08.
+- **Gatilho corrigido:** limite só a 121,40; stop 125,30 (2,2× ATR 1h de 1,79; 1,05× ATR 4h de 3,81); T1 113,5 (50% + BE); T2 110,0 → 1,87/2,69 (real) / 1,72/2,51 (casa). Cancelar limites não preenchidos até ~20:30 UTC de 11/12.
+- **"Cancelar com fecho 4h > 123" é incoerente antes do fill:** o preço atravessa 121,4 antes de fechar acima de 123. Só serve como saída após o fill (~−0,4R).
+- **Wallet:** −2 592,71 ANT, entrada 115,71, uPnL −$9,05k, cross; só **3 ordens** ($150k a 113,37; $50k a 115,64; $100k a 119,44), sem reduções. Os "30 reforços" são fragmentos de fill. Liquidação estimada ~142 (a API dá 1 258, não credível), muito acima do stop. Ideia, não cópia.
+- **Eventos:** CPI 13:30 é antes da janela. FTSE Russell (11/12) junto ao fim da janela; Nasdaq-100 a 21/12; iniciações dos bancos do IPO ~14/12; lock-up 15/12.
+- Relatório completo: `reports/2026-12-10-xyz-ant-short-risk.md`.
