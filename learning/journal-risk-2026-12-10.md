@@ -28,3 +28,11 @@
 - **O ATR varia com a suavização.** 564 (SMA-14) vs 635 (Wilder-14) são o mesmo mercado (HL 552/619; Binance 556/621). Lição: indicar o método de ATR; testar o stop ≥1× nos dois.
 - **Verificar o preço antes de aceitar o contexto do Scanner.** O "47 440" era a mínima da vela, não o preço (47 640–47 720).
 - **Condições de máximo de um setup anterior podem anulá-lo.** RV-17 B opt1 exigia máx do reteste ≤ 48 400; as velas 13:00 (48 777) e 14:00 (48 694) anularam-no, mesmo com o fecho 1h < 47 900.
+
+
+## 2026-12-10 — Risk & Verification (~23:10 Lisboa; RV-20 BTC SHORT, Scanner 23:10) — CORRIGIR (≥30%) / AGUARDAR (≥40%)
+- **Um R:R "líquido" que bate com o bruto ou com fees de 0,07% sem overshoot não é líquido da casa.** Scanner 1,7/3,0 = bruto a 47 200; Técnico 1,57/2,77 = fee 0,07% sem overshoot (casa: 1,11/2,03). Lição: pedir sempre fee, overshoot e a variante de ATR usados.
+- **"1,05× ATR" calculado com stop + fee no numerador não é distância ao stop.** A distância pura (550) é 0,99–1,09× consoante a variante de ATR; declarar a variante.
+- **Uma invalidação por fecho acima da zona de entrada não pode ser um cancelamento pré-fill** (o preço atravessa o limite primeiro); após o fill é saída discricionária a 0,27× ATR da entrada. Escolher entre invalidação e stop.
+- **Janelas de 48 h para retestes de 1h perdem a premissa** (quebra "recente"); limitar a ~12 h.
+- **Stop "50 pts acima do cluster" pode estar dentro do bucket seguinte:** ver o mapa de liquidações e de triggers (parede de ~22,8M$ de compras-gatilho em 48 000) antes de dar o stop por válido.
