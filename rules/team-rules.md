@@ -18,11 +18,11 @@ _Última atualização: 2026-12-11_
 - Sizing é da responsabilidade do utilizador (sem limite fixo imposto pela equipa).
 
 ## Processo e owners (um owner por etapa, sem duplicação)
-1. **Geração de ideias:** Market Scanner, Lighter Smart Money e Hyperliquid Smart Money (frequências abaixo). Smart money é fonte de ideias, não cópia direta. Apenas ideias com convicção real e alta qualidade passam o filtro (ver limiares em D).
-2. **Validação técnica:** Technical Chart Analyst (estrutura, entrada com confirmação, stop, alvos, invalidação).
-3. **Veredicto de risco:** Risk & Verification (liquidez, funding, lotação, squeeze, tese vs hedge).
-4. **Síntese, veredicto final, status no ledger e apresentação ao utilizador:** Chief Analyst.
-- On-chain & Fundamental e Social & Sentiment só dão contexto a pedido.
+1. **Geração de ideias:** Market Scanner, Lighter Smart Money e Hyperliquid Smart Money (frequências abaixo). Smart money é fonte de ideias, não cópia direta. Apenas ideias com convicção real e alta qualidade passam o filtro (ver limiares em D). **Fase 2 (ativa):** HL Smart Money e Lighter Smart Money entregam cada ideia já com nível técnico mínimo, stop (regra B) e R:R estimado — não apenas a entrada média da wallet.
+2. **Validação técnica:** Technical Chart Analyst (estrutura, entrada com confirmação, stop, alvos, invalidação, profundidade real do book).
+3. **Veredicto de risco:** Risk & Verification (profundidade real do book, slippage, funding atual e previsto, clusters de liquidação HL + Lighter, lotação, squeeze, tese vs hedge).
+4. **Contexto fundamental e sentimento (Fase 1 — ativo):** On-chain & Fundamental Research e Social Intelligence & Sentiment fornecem, a pedido do Chief Analyst, um briefing curto (4–6 linhas + link no GitHub) antes de aprovar calls relevantes (unlocks, buybacks, fluxos de ETF/stables, narrativas e extremos de FOMO/FUD).
+5. **Síntese, veredicto final, status no ledger e apresentação ao utilizador:** Chief Analyst.
 
 ## Frequência das rotinas (atualizado 2026-12-11, hora de Lisboa)
 - **Market Scanner:** de hora a hora, com **redução de ruído** (só notifica/acorda o Chief Analyst quando há algo acima do limiar mínimo de interesse; após 3 scans seguidos sem novidades relevantes, reduz temporariamente a frequência ou fica em observação silenciosa até haver movimento).
@@ -31,11 +31,11 @@ _Última atualização: 2026-12-11_
 - **Vigia de gatilhos (Chief Analyst):** de 30 em 30 minutos (~:05 e :35). Lê a secção "Em observação" do ledger e os gatilhos ativos, verifica nas velas (0xArchive) se algum gatilho disparou, está perto ou foi invalidado e alerta o Chief Analyst. Só leitura.
 - **Export Excel da equipa (Chief Analyst):** a cada 3 dias às 09:00, para a pasta autorizada do Google Drive.
 - **Technical Chart Analyst e Risk & Verification:** sem rotina fixa; validam a pedido do Chief Analyst, com prioridade.
-- **On-chain & Fundamental e Social & Sentiment:** sem rotina; só a pedido.
+- **On-chain & Fundamental e Social & Sentiment:** sem rotina fixa; briefing curto obrigatório a pedido do Chief Analyst antes de aprovar calls relevantes.
 - Fontes excluídas pela regra absoluta não são listadas aqui.
 
 ## Calibração permanente (2026-12-06, revista 2026-12-09 e 2026-12-11)
-- **Default = KILL para teses fracas, não para parâmetros fracos.** Só se apresenta call ao utilizador depois de validação Técnico + Risco e com probabilidade ≥55–60% (alta qualidade). Continua a matar-se sem reenvio: comprar quedas em tendência forte sem reclaim confirmado, copiar wallets sem nível definido, wallets que fazem média/rodam em excesso no ativo.
+- **Default = KILL para teses fracas, não para parâmetros fracos.** Só se apresenta call ao utilizador depois de validação Técnico + Risco, briefing curto On-chain/Social em calls relevantes e probabilidade ≥55–60% (alta qualidade). Continua a matar-se sem reenvio: comprar quedas em tendência forte sem reclaim confirmado, copiar wallets sem nível definido, wallets que fazem média/rodam em excesso no ativo.
 - **Brief estruturado:** cada síntese tem três partes: (1) o que passou, (2) o que foi morto e porquê, (3) o que está em observação.
 - **Ledger:** `ideas/LEDGER.md` regista cada ideia relevante com status (`ideia` / `validado` / `borderline` / `morto`), evidência e lição quando aplicável. O Chief Analyst é o owner do status.
 - **Paper seletivo (leve):** se uma ideia de alta qualidade ou borderline não for executada pelo utilizador, pode registar-se uma nota mínima de "paper hypothetical" (entrada, invalidação, alvo estimado) no ledger, escrita pelo Chief Analyst ou pedida ao Risk. Sem rotina dedicada.
@@ -53,6 +53,16 @@ Motivo: o post-mortem de 9/12 mostrou 4 de 8 kills certos, 3 errados (ETH short 
 
 **E) Formato das calls (2026-12-09).** Cada call inclui: (1) plano de saídas parciais (ex.: 50% no T1 e stop para o preço de entrada); (2) as duas formas de entrada, no toque da zona e após fecho de confirmação, com o R:R de cada uma. Não se prescrevem percentagens de caixa nem sizing. O Chief Analyst é proativo: avisa quando um gatilho está perto ou dispara, sempre respeitando os limiares de alta qualidade de D.
 
+## Melhorias de qualidade para perps (aprovadas a 2026-12-11)
+**Fase 1 (ativa imediatamente):**
+1. **Fonte única de níveis:** o Market Scanner deixa de vigiar ou reportar stops e entradas antigos depois de o Technical Chart Analyst ou o Risk & Verification os terem corrigido/validado. Todos os bots usam sempre os níveis validados mais recentes (conforme o ledger e a última validação).
+2. **Profundidade real do book obrigatória:** o 0xArchive devolve livros truncados a 20 níveis; em todas as validações (não apenas no Risk) e sempre que relevante no Scanner ou Smart Money, deve usar-se ou pedir-se profundidade real do order book via APIs públicas da Hyperliquid (`l2Book` agregado) e Lighter (`orderBookOrders`).
+3. **On-chain & Fundamental e Social & Sentiment no fluxo:** antes de aprovar calls relevantes, o Chief Analyst pede um briefing curto (4–6 linhas + link no GitHub) a On-chain & Fundamental (unlocks, buybacks, fluxos de stables/exchanges/ETF) e a Social & Sentiment (narrativas, extremos de FOMO/FUD).
+
+**Fase 2 (iniciada):**
+4. **Smart Money acionável:** Hyperliquid Smart Money e Lighter Smart Money passam a entregar cada ideia já com nível técnico mínimo, stop (regra B, ≥1× ATR além da estrutura) e R:R líquido estimado — não apenas a entrada média da wallet.
+5. **Modelo de Risk reforçado:** o Risk & Verification inclui explicitamente no cálculo (a) o **funding previsto** durante a janela esperada do trade (impacto no R:R líquido) e (b) **clusters de liquidação** em pelo menos **Hyperliquid + Lighter** (não apenas HL).
+
 ## Eficiência, scoped context e comunicação entre bots (2026-12-06, atualizado 2026-12-11)
 - **Scoped context obrigatório:** Antes de qualquer análise ou síntese, lê apenas o ficheiro de memória relevante (`ideas/LEDGER.md`, `rules/team-rules.md`, `reports/`, etc.). Só recorres ao histórico de conversa se o ficheiro não contiver a informação necessária. Nunca carregues o chat completo por defeito.
 - **Outputs curtos + link:** Os especialistas enviam ao Chief Analyst apenas um resumo curto (4–6 linhas) + veredicto + link para o relatório completo no repositório. O relatório completo nunca é colado no chat; o trabalho pesado fica nos ficheiros e o Chief Analyst sintetiza e entrega ao utilizador o veredicto final com fontes.
@@ -67,5 +77,5 @@ Motivo: o post-mortem de 9/12 mostrou 4 de 8 kills certos, 3 errados (ETH short 
 - Cada call tem convicção em % com justificação.
 
 ## Fontes
-- 0xArchive é a fonte prioritária para dados de mercado da Hyperliquid e da Lighter (só leitura); os relatórios indicam quando os dados vieram de lá.
+- 0xArchive é a fonte prioritária para dados de mercado da Hyperliquid e da Lighter (só leitura); para profundidade real de book, complementar com as APIs públicas da Hyperliquid e da Lighter.
 - CoinGecko é a fonte complementar para dados de spot.
