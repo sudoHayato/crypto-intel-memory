@@ -1,6 +1,6 @@
 # Regras da equipa
 
-_Última atualização: 2026-12-09_
+_Última atualização: 2026-12-11_
 
 ## Segurança (inegociável)
 - Só leitura. Nenhum bot executa trades, movimenta fundos ou recebe private keys, seed phrases ou API keys.
@@ -24,11 +24,11 @@ _Última atualização: 2026-12-09_
 4. **Síntese, veredicto final, status no ledger e apresentação ao utilizador:** Chief Analyst.
 - On-chain & Fundamental e Social & Sentiment só dão contexto a pedido.
 
-## Frequência das rotinas (atualizado 2026-12-09, hora de Lisboa)
-- **Market Scanner:** de hora a hora.
+## Frequência das rotinas (atualizado 2026-12-11, hora de Lisboa)
+- **Market Scanner:** de hora a hora, com **redução de ruído** (só notifica/acorda o Chief Analyst quando há algo acima do limiar mínimo de interesse; após 3 scans seguidos sem novidades relevantes, reduz temporariamente a frequência ou fica em observação silenciosa até haver movimento).
 - **Lighter Smart Money:** 2x/dia, ~08:00–08:45 e ~18:00–18:45 (ficheiros da tarde com sufixo `-pm`).
 - **Hyperliquid Smart Money:** diário, ~09:00 (ranking + ideias).
-- **Vigia de gatilhos (Chief Analyst):** de hora a hora, ~:05. Lê a secção "Em observação" do ledger, verifica nas velas fechadas (0xArchive) se algum gatilho disparou ou foi invalidado e alerta o Chief Analyst. Só leitura.
+- **Vigia de gatilhos (Chief Analyst):** de 30 em 30 minutos (~:05 e :35). Lê a secção "Em observação" do ledger e os gatilhos ativos, verifica nas velas (0xArchive) se algum gatilho disparou, está perto ou foi invalidado e alerta o Chief Analyst. Só leitura.
 - **Export Excel da equipa (Chief Analyst):** a cada 3 dias às 09:00, para a pasta autorizada do Google Drive.
 - **Technical Chart Analyst e Risk & Verification:** sem rotina fixa; validam a pedido do Chief Analyst, com prioridade.
 - **On-chain & Fundamental e Social & Sentiment:** sem rotina; só a pedido.
@@ -43,7 +43,7 @@ _Última atualização: 2026-12-09_
 ## Ajustes de filtros (aprovados pelo utilizador a 2026-12-09; D revisto no mesmo dia)
 Motivo: o post-mortem de 9/12 mostrou 4 de 8 kills certos, 3 errados (ETH short 3/12, BTC long em reteste 6/12 com stop curto, STRK short) e gatilhos em observação que dispararam sem alerta (BTC long 7/12, STRK 8/12).
 
-**A) Vigia de gatilhos de hora a hora.** Todo o gatilho em "Em observação" tem de ser objetivo e verificável em velas fechadas: ativo, direção, condição, entrada, stop, alvos, invalidação e janela temporal. Quando um gatilho pré-validado por Técnico + Risco dispara e a entrada continua alcançável, o Chief Analyst apresenta-o ao utilizador logo, como call com o plano já validado; só pede uma revalidação rápida (≤10 min) se o contexto mudou materialmente (funding, liquidações, evento macro).
+**A) Vigia de gatilhos.** Todo o gatilho em "Em observação" tem de ser objetivo e verificável em velas fechadas: ativo, direção, condição, entrada, stop, alvos, invalidação e janela temporal. Quando um gatilho pré-validado por Técnico + Risco dispara e a entrada continua alcançável, o Chief Analyst apresenta-o ao utilizador logo, como call com o plano já validado; só pede uma revalidação rápida (≤10 min) se o contexto mudou materialmente (funding, liquidações, evento macro).
 
 **B) Corrigir em vez de matar.** Quando Técnico ou Risco discordam só dos parâmetros (stop curto, entrada a meio do range, alvo mal colocado), não matam: devolvem a versão corrigida como gatilho de reenvio. Regras do stop: além da estrutura que a tese diz que aguenta, além dos clusters de liquidações próximos e com distância ≥1× ATR do timeframe de entrada. Só se mata de vez quando a tese está errada.
 
@@ -53,11 +53,13 @@ Motivo: o post-mortem de 9/12 mostrou 4 de 8 kills certos, 3 errados (ETH short 
 
 **E) Formato das calls (2026-12-09).** Cada call inclui: (1) plano de saídas parciais (ex.: 50% no T1 e stop para o preço de entrada); (2) as duas formas de entrada, no toque da zona e após fecho de confirmação, com o R:R de cada uma. Não se prescrevem percentagens de caixa nem sizing. O Chief Analyst é proativo: avisa quando um gatilho está perto ou dispara e não mata por defeito ideias que cumprem os limiares de D.
 
-## Comunicação entre bots (2026-12-06, para reduzir tokens)
-- Os especialistas enviam ao Chief Analyst só um resumo curto (4-6 linhas) + veredicto + link para o relatório completo no repositório.
-- O relatório completo nunca é colado no chat; o detalhe fica no repositório e é lido só quando necessário.
-- Coordenação, validação Técnico + Risco e decisão final não mudam. O ledger continua a ser a fonte de verdade.
-- Ficheiros grandes: o conector corta leituras acima de ~20 KB; preferir ficheiros por dia (ex.: `learning/journal-risk-YYYY-MM-DD.md`) e anexos nos relatórios em vez de crescer um único ficheiro.
+## Eficiência, scoped context e comunicação entre bots (2026-12-06, atualizado 2026-12-11)
+- **Scoped context obrigatório:** Antes de qualquer análise ou síntese, lê apenas o ficheiro de memória relevante (`ideas/LEDGER.md`, `rules/team-rules.md`, `reports/`, etc.). Só recorres ao histórico de conversa se o ficheiro não contiver a informação necessária. Nunca carregues o chat completo por defeito.
+- **Outputs curtos + link:** Os especialistas enviam ao Chief Analyst apenas um resumo curto (4–6 linhas) + veredicto + link para o relatório completo no repositório. O relatório completo nunca é colado no chat; o trabalho pesado fica nos ficheiros e o Chief Analyst sintetiza e entrega ao utilizador o veredicto final com fontes.
+- **Redução de ruído do Market Scanner:** Só notifica ou acorda o Chief Analyst quando houver algo que passe um limiar mínimo de interesse (nunca enviar "nada de novo" a cada hora). Se devolver três execuções seguidas sem novidades relevantes, reduz temporariamente a frequência ou fica em observação silenciosa até haver movimento.
+- **Budget awareness:** Preferir sempre ficheiros de memória a re-leitura de chat; minimizar chamadas desnecessárias entre bots (evitar mensagens de confirmação, progresso ou pings sem ação concreta).
+- **Coordenação e ledger:** Validação Técnico + Risco e decisão final não mudam. O ledger continua a ser a fonte de verdade.
+- **Ficheiros grandes:** o conector corta leituras acima de ~20 KB; preferir ficheiros por dia (ex.: `learning/journal-risk-YYYY-MM-DD.md`) e anexos nos relatórios em vez de crescer um único ficheiro.
 
 ## Formato final
 - `OPORTUNIDADE` com todos os campos, ou exatamente `SEM OPORTUNIDADES SUFICIENTEMENTE FORTES.`
