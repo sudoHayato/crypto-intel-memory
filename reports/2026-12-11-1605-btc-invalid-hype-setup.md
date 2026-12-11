@@ -24,3 +24,12 @@ Fontes: 0xArchive MCP (HL get_summary, get_candles, Lighter summary), API public
 - Short borderline anterior (stop 0.0970): 15h max 0.096283 (sem stop), min 0.094067, preco 0.0956, T1 0.0925 nao atingido. Book ~25-35k$/lado (fino). Mantem-se ~30%.
 
 ## Movers 24h HL (vol>5M$): VVV -14.1% (OI 51M$, vol 18M$), ALGO +9.7% (vol 7M$), ZEC -7.5%, HYPE -7.2%, STRK -6.9%. VVV/ALGO/STRK sem liquidez para setup.
+
+## Validação (Risk & Verification) — RV-22, 11/12/2026 ~16:15 UTC
+**HYPE short (toque 59,10–59,20 / stop 59,75 / T1 57,60 / T2 56,40): CORRIGIR.** ≥40% (vinculativo): AGUARDAR (P ~32%, convicção 50%). ≥30% (não confirmado): a versão corrigida passaria COM RESERVAS. Relatório completo: `reports/2026-12-11-hype-short-1605-risk.md`.
+- Tese válida (não é REJEITAR). Parâmetros falham: stop 0,60–0,65 = 0,98–1,06× ATR SMA14 (0,613) e 0,83–0,90× Wilder (0,720); stop só 0,285 acima do máximo 59,465; entrada a meio do range de hoje (58,44–59,47).
+- R:R líquido (ov 0,2% / 0,4%): 59,10 1,50(1,497)/2,82 · 1,32/2,49; 59,15 1,64/3,04 · 1,44/2,67; 59,20 1,80/3,29 · 1,57/2,86. Confirmação (fecho 1h <58,2 → 0,26/0,92; reteste 58,90 → 1,05/1,99; quebra 57,40 → 0,45/1,10): retirada.
+- Livro "~180k$ a ±0,5%" = leitura truncada (20 níveis). Real: HL ~5,3M$/1,6M$ a ±0,5%, ~7,6M$/6,2M$ a ±1%; Lighter 3,0M$/2,0M$ a ±0,5%, 4,6M$/4,2M$ a ±1%. Liquidez OK.
+- Clusters (0xArchive): shorts 60,31 1,26M$; 61,01 **88M$** (+4,7%); longs 56,46 **81M$** (dentro do T2 56,40). Funding HL +1,0e-5/h (o short recebe), Bybit −0,0085%/8h; OI +2,2% desde 00:00 UTC com preço a descer.
+- **Gatilho corrigido (só toque):** limite 59,45 (fills ≥59,40), stop 60,20, T1 57,60 (50% + stop para a entrada), T2 56,55 → 1,69/2,73 (0,4%: 1,51/2,44); 59,40: 1,57/2,56. Cancelar: fecho 1h >60,20 pré-fill, fecho 1h <57,70 sem fill, fecho 1h BTC >47 500, funding HL <−3e-5/h. Janela 11/12 16:30 UTC → 12/12 04:30 UTC.
+- EV do plano parcial ≈ −0,15R a P=32%; break-even ≈ 40,5%.
