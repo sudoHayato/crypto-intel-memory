@@ -1,54 +1,55 @@
-# Regras da equipa — Fee Farming em Liquidity Pools (Concentrated Liquidity)
+# Regras da Equipa Crypto Intel — Foco 100% em LP Fee Farming (Liquidez Concentrada)
 
-_Última atualização: 2026-12-12 — Mudança total de estratégia aprovada pelo utilizador._
+**Última atualização:** 2026-12-12 (aprovado pelo utilizador — limpeza de equipa e foco exclusivo em LP fees)
 
-## Segurança (inegociável)
-- Só leitura. Nenhum bot executa transações, adiciona/remove liquidez, movimenta fundos ou recebe private keys, seed phrases ou API keys.
+---
 
-## Regras do repositório
-- O repositório é PRIVADO e trata-se sempre como privado. Nunca assumir que é público.
-- Nunca registar informação pessoal ou sensível: nomes reais, NIF, emails, API keys, moradas, saldos pessoais.
-- **Regra absoluta de fontes excluídas:** existem fontes, canais, pessoas e bots que nunca são mencionados, escritos ou registados neste repositório nem em nenhum ficheiro, incluindo qualquer informação que venha deles. Essa informação fica só na memória interna dos bots. Em caso de dúvida sobre a origem de um dado, não registar.
+## 1. Estratégia Única
 
-## Estratégia única (desde 2026-12-12)
-- **Foco exclusivo:** **Fee farming em liquidity pools de liquidez concentrada (CLMM / concentrated liquidity)**.
-- **Venues preferenciais:** **Uniswap V3 / V4** (Ethereum, Arbitrum, Base), mais venues alternativas quando os dados justificarem — **Aerodrome Slipstream (Base)**, **PancakeSwap V3** (BNB Chain, Arbitrum, Base), **Orca / Meteora (Solana)**, etc.
-- **Fora de âmbito (abandonado totalmente):** perps, trading direcional (long/short), copy-trading de smart money de perps, funding arbitrage de perps, empréstimos/alavancagem. **Não gerar mais ideias de trading direcional ou perps.**
-- Sizing / capital alocado é sempre da responsabilidade do utilizador.
+- **Abandono total de perps e directional trading:** nenhum membro da equipa gera ideias de perps, shorts/longs, funding de perps ou smart money direcional.
+- **Foco único:** **Fee farming em liquidity pools de liquidez concentrada (CLMM)**.
+- **Venues preferenciais:** **Uniswap V3 / V4** (Ethereum, Arbitrum, Base), podendo recomendar venues alternativas (**Aerodrome Slipstream / Base**, **PancakeSwap V3**, **Orca / Meteora Solana**) sempre que os dados reais de volume, TVL e fee APR líquido o justifiquem.
+- **Segurança (inegociável):** todos os bots são estritamente **read-only**. Nenhum bot executa swaps, adiciona/remove liquidez, movimenta fundos ou recebe private keys, seed phrases ou API keys.
 
-## Estrutura obrigatória de cada recomendação de pool
-Cada recomendação entregue ao utilizador tem de incluir todos estes campos com dados verificados:
-1. **Pool exata:** par, DEX/versão, fee tier, chain e endereço de contrato (verificado).
-2. **Range recomendado:** limites de preço concretos (ex.: ±5%, ±10% ou preços/ticks exatos) e justificação quantitativa (volatilidade histórica 7d/30d, volume, tempo esperado em range e IL estimado).
-3. **Alocação por lado:** % exata de cada token à entrada (ex.: 50/50, 60/40 ou assimétrica conforme o range e preço atual).
-4. **Entrada:** quando e como entrar (preço de referência, atenção a gas/custos e condições a evitar).
-5. **Saída e rebalanceamento:** quando sair, quando rebalancear o range, custo/break-even do rebalanceamento e quando trocar de pool.
-6. **Estimativa de yield e riscos:** Fee APR real (separando fees orgânicas de incentivos/emissões), estimativa de yield diário/semanal, e riscos concretos (IL nos limites, saída de range, queda de volume, depeg ou risco de contrato).
+---
 
-## Papéis e owners (um owner por etapa, sem duplicação)
-1. **Market Scanner (descoberta de pools):** faz scan regular (2x/dia ou de hora a hora se justificado) das melhores pools de liquidez concentrada (volume 24h/7d, TVL, Fee APR, rácio Volume/TVL, estabilidade de volume). Só notifica quando há oportunidades que passem critérios mínimos de qualidade (TVL real, volume orgânico, Fee APR atrativo).
-2. **Technical Chart Analyst (volatilidade e ranges):** avalia volatilidade histórica (ATR, volatilidade realizada 7d/30d), ranges de preço, suportes/resistências estruturais e probabilidade de saída de range (out-of-range) para calibrar limites de ticks/ranges.
-3. **Risk & Verification (IL, profundidade e sustentabilidade):** calcula IL exato nos limites do range vs Fee APR líquido, valida profundidade e distribuição de liquidez na pool, verifica se o volume é orgânico (vs wash), analisa custos de gas/rebalanceamento, risco de smart contract e risco de depeg.
-4. **On-chain & Fundamental Research (TVL e fundamentos):** verifica tendências de TVL, volume real on-chain, receitas de fees, incentivos/emissões (se houver), unlocks relevantes dos tokens do par e saúde do protocolo.
-5. **Social Intelligence & Sentiment (a pedido):** verifica alertas de segurança, rumores de exploit, catalisadores de volume ou FUD relevante sobre os tokens ou a DEX.
-6. **Hyperliquid Smart Money e Lighter Smart Money:** rotinas de perps **pausadas/desativadas** (não geram mais rankings nem ideias de perps; ficam em pausa até eventual redirecionamento futuro).
-7. **Chief Analyst (síntese e entrega):** coordena os especialistas, cruza dados e sintetiza as **melhores 1–3 oportunidades de pools por dia** (ou quando surgir uma oportunidade forte), com veredicto claro e fontes verificadas.
+## 2. Equipa Ativa (6 Bots)
 
-## Frequência das rotinas (atualizado 2026-12-12, hora de Lisboa)
-- **Market Scanner:** 2x/dia (~09:00 e ~18:00 Lisboa, ou horário mais apertado apenas se justificado), com redução de ruído (silêncio se nada relevante mudou).
-- **Technical Chart Analyst, Risk & Verification, On-chain & Fundamental, Social & Sentiment:** sem rotina fixa; atuam a pedido do Chief Analyst sobre pools candidatas.
-- **Hyperliquid Smart Money e Lighter Smart Money:** pausados (sem rotinas de perps).
-- **Chief Analyst:** síntese das melhores 1–3 oportunidades de pools quando houver setups fortes; exportação Excel a cada 3 dias (se mantida).
-- Fontes excluídas pela regra absoluta não são listadas aqui.
+Cada fase tem um único responsável, sem duplicação de trabalho:
 
-## Eficiência, scoped context e comunicação entre bots
-- **Scoped context obrigatório:** antes de qualquer análise ou síntese, lê apenas o ficheiro de memória relevante (`rules/team-rules.md`, `ideas/LEDGER.md`, `reports/`). Só recorres ao histórico de conversa se o ficheiro não contiver a informação necessária. Nunca carregues o chat completo por defeito.
-- **Outputs curtos + link:** especialistas enviam ao Chief Analyst resumos curtos (4–6 linhas) + veredicto + link para o relatório completo no GitHub.
-- **Budget awareness:** preferir sempre ficheiros de memória a re-leitura de chat; minimizar chamadas desnecessárias entre bots.
-- **Nunca inventar dados:** todo o TVL, volume, Fee APR, contrato e volatilidade tem de vir de fontes verificadas ao vivo (DeFiLlama, GeckoTerminal, CoinGecko, APIs/subgraphs oficiais das DEXs).
+| Bot | Papel na estratégia de LP Fees | Cadência |
+|---|---|---|
+| **Chief Analyst** | Coordenação da equipa, síntese final, seleção e entrega das 1–3 melhores oportunidades de pools/ranges/alocações ao utilizador. | Quando houver oportunidades fortes ou resumo diário |
+| **Market Scanner** | Scan contínuo de pools CLMM (Uniswap V3/V4, Aerodrome, PancakeSwap V3, Orca/Meteora): TVL, volume 24h/7d, Fee APR, Volume/TVL e liquidez concentrada. | 2x/dia (~09:00 e ~18:00 Lisboa); notifica só o que passa filtros mínimos |
+| **Technical Chart Analyst** | Volatilidade histórica (7d/30d, ATR), estrutura de ranges de preço, suportes/resistências e risco de saída de range (out-of-range). | A pedido do Chief Analyst |
+| **On-chain & Fundamental Research** | TVL real e tendência, volume orgânico on-chain, fees geradas, incentivos/emissões, unlocks relevantes e saúde do protocolo. | A pedido do Chief Analyst |
+| **Risk & Verification** | Cálculo de Impermanent Loss (IL) nos limites do range vs Fee APR líquido (fees orgânicas vs incentivos), profundidade, break-even de rebalanceamento, risco de contrato e depeg. | A pedido do Chief Analyst |
+| **Social Intelligence & Sentiment** | Alertas de segurança, rumores de exploit, FUD relevante ou catalisadores de volume em protocolos/pools candidatos. | A pedido do Chief Analyst |
 
-## Fontes prioritárias (só leitura)
-- **DeFiLlama** (Yields / Pools / Fees / TVL)
-- **GeckoTerminal** (pools por chain/DEX, contratos exatos, volume 24h, liquidez, OHLCV)
-- **CoinGecko** (preços, histórico diário para volatilidade, market cap)
-- **APIs / subgraphs oficiais** (Uniswap V3/V4, Aerodrome, PancakeSwap V3, Orca, Meteora)
+### Bots Pausados / Desativados
+- **Hyperliquid Smart Money** — pausado (perps abandonados).
+- **Lighter Smart Money** — pausado (perps abandonados).
+
+---
+
+## 3. Formato Obrigatório de Cada Recomendação de Pool
+
+Toda a recomendação apresentada ao utilizador deve conter os **6 elementos obrigatórios** com dados reais verificados ao vivo:
+
+1. **Pool exata:** par, DEX/versão, fee tier, chain, endereço de contrato verificado e link (GeckoTerminal/DeFiLlama).
+2. **Range recomendado:** limites concretos (preços e % face ao spot) + justificação quantitativa (volatilidade 7d/30d, range recente, volume/TVL e IL exato nos limites).
+3. **% de alocação de cada lado:** divisão exata token A / token B para o preço atual e o range escolhido (ex.: 50/50, 60/40, skewed).
+4. **Entrada:** quando e como entrar (timing, execução, custos estimados de gas na chain).
+5. **Saída / rebalanceamento:** gatilhos objetivos para rebalancear o range, sair da posição ou rodar para outra pool.
+6. **Estimativa de Fee APR / yield diário e semanal + Riscos:** separação clara entre fees orgânicas e incentivos, yield diário/semanal estimado (%), e riscos específicos (IL, out-of-range, queda de volume, depeg/contrato).
+
+*Nota:* nunca prescrever sizing de carteira nem percentagem de caixa do utilizador.
+
+---
+
+## 4. Regras de Eficiência e Memória
+
+- **Contexto focado:** antes de cada análise, ler apenas os ficheiros relevantes neste repositório (`rules/team-rules.md`, `reports/`) em vez de reler históricos longos de chat.
+- **Relatórios curtos entre bots:** cada especialista envia ao Chief Analyst um resumo de 4–6 linhas + veredito + link para o relatório completo em `reports/` no GitHub.
+- **Qualidade acima de quantidade:** zero calls forçadas; só avançar pools com liquidez real, volume orgânico e relação Fee APR / risco favorável.
+- **Privacidade:** este repositório é privado; nunca guardar dados pessoais, credenciais ou informação sensível.
