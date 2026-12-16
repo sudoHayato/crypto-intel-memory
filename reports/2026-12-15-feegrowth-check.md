@@ -23,3 +23,16 @@ Reference on 13/12: $5.04 per 1e15 L, ~$0.445/day, ~97% APR (24h). Today the ref
 - Base cbBTC/WETH 0.05%: high $ per 1e15 L, but L units differ by token decimals; after converting to $168 at ±5% it earns only ~$0.13/day.
 - Caveat: 7d figures assume the position stayed in range all week; a fixed ±5% range would have gone out of range during moves larger than ±5%.
 - Ethereum archive reads: publicnode requires a token for archive requests, so historical Ethereum reads used public archive RPCs (blastapi/drpc). All reads succeeded.
+
+## Correção 16/12: bloco Base 0,2 s
+- Ritmo Base remedido por `eth_getBlockByNumber` a 16/12 ~09:40 UTC: **0,200 s/bloco** (43200 blocos = 2,40 h; 432000 blocos = 24 h; 3024000 blocos = 7 d). A frase acima "Base ~2.0 s (0.5 blocos/s)" está errada.
+- Mas os blocos usados no cálculo **já estavam certos**: foram localizados por timestamp. Blocos do relatório Base 70672859 / 70240859 / 67648859 = 15/12 08:55:47, 14/12 08:55:47 e 08/12 08:55:47 UTC (Δt = 86400 s e 604800 s). Âncora 15/12 08:55:00 UTC: 70672626 / 70240626 / 67648626 (Δt exato). Ethereum 26634643 / 26627456 / 26584435 = 08:55:35, também com Δt exato.
+- Recálculo on-chain (só leitura) com a âncora 08:55:00, $168 ±5%:
+
+| Pool | $/1e15 L 24h antigo → novo | $/1e15 L 7d antigo → novo | $/dia 24h antigo → novo | $/dia 7d antigo → novo | Líq. 7d antigo → novo |
+|---|---|---|---|---|---|
+| **Ref.** Base WETH/USDC 0.05% | $14.48 → $14.47 | $9.86 → $9.86 | $1.329 → $1.329 | $0.905 → $0.905 | $0.904 → $0.904 |
+| Base cbBTC/WETH 0.05% | $41.73 → $41.75 | $29.91 → $29.92 | $0.181 → $0.181 | $0.130 → $0.130 | $0.129 → $0.129 |
+| Ethereum USDC/WETH 0.3% | $23.58 → $23.58 | $10.98 → $10.98 | $2.165 → $2.165 | $1.009 → $1.009 | $0.987 → $0.987 |
+
+- Conclusão inalterada: só a Ethereum USDC/WETH 0.3% bate a referência líquida a 7d ($0.987 vs $0.904/dia). Este relatório usou $168 (script fgcheck-1215.mjs).
