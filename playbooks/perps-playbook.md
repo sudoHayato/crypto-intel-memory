@@ -1,6 +1,6 @@
 # Playbook de Perps — Manual da Mesa
 
-**Versão:** 1.0 · **Data:** 2026-12-18
+**Versão:** 1.1 · **Data:** 2026-12-18
 **Dono:** Chief Analyst (curadoria) · **Leitores:** todos os especialistas, antes de validar qualquer setup.
 **Âmbito:** perps na Hyperliquid (BTC, ETH, SOL, HYPE e maiores movers). Documento vivo: cresce com cada post-mortem de `playbooks/trade-journal.md`.
 
@@ -43,6 +43,13 @@ Depois de um sweep no Golden Pocket, a força confirma-se pela **recuperação d
 
 **Regra 2.4 — Etiqueta.**
 O padrão "2 Shots" é **contra-tendência / tático / alto risco**. Regista-se e acompanha-se, mas não conta como call standard do filtro de 55–60%.
+
+**Regra 2.5 — A divisão de risco absorve o stop-out precoce.** *(v1.1, trade #001)*
+O 1.º tiro (VAL) pode ser stopado; isso não invalida a ideia se o nível estrutural mais profundo (Golden Pocket) ainda não foi testado. Condições para que a divisão funcione:
+- 1.º tiro com risco mínimo, de modo que o seu stop-out seja absorvível pelo 2.º tiro.
+- 2.º tiro num nível estrutural mais profundo, com stop estrutural além da liquidez (regras 3.1–3.2).
+- Ordens escalonadas do 2.º tiro que não forem executadas são canceladas quando a posição fecha (regra 6.6).
+No trade #001, o 1.º tiro perdeu −1,07 $ líquidos; o 2.º tiro no Golden Pocket ganhou +3,10 $ líquidos e o conjunto fechou em +2,03 $ líquidos.
 
 ---
 
@@ -94,6 +101,15 @@ Se o stop estrutural correto afasta demasiado o R:R, a solução é esperar melh
 **Regra 6.3 — Nunca perseguir o preço** depois de passar o nível ideal. Se o nível não for atingido e o preço recuperar antes, não entrar a mercado tarde.
 **Regra 6.4 — Tiros táticos com risco mínimo;** o risco total de uma ideia contra-tendência deve ser inferior ao de uma call core.
 
+**Regra 6.5 — Realização de lucro em bounces contra-tendência.** *(v1.1, trade #001)*
+Enquanto a estrutura HTF continuar bearish (preço abaixo do VAH macro, POC macro por cima como resistência), tratar o bounce como trade de monetização, não de swing:
+- Aproveitar impulsos verticais de LTF (ex.: 5m) para realizar lucro de forma proativa, total ou parcial, em vez de casar com o alvo de swing completo.
+- Reforçar esta disciplina antes de janelas agendadas de volatilidade macro dos EUA (15:00/16:00 Lisboa): um impulso antes dos dados pode reverter logo a seguir.
+- Se não se fecha, pelo menos proteger o ganho com o stop acima de um nível local relevante (ex.: VAL), garantindo resultado igual ou superior ao breakeven.
+
+**Regra 6.6 — Higiene pós-saída.** *(v1.1, trade #001)*
+Depois de fechar uma posição (TP, SL ou manual), verificar sempre na venue que **não ficam ordens limite escalonadas órfãs** da mesma ideia. Uma ordem órfã pode abrir uma nova posição sem gestão. Registar "0 ordens órfãs" no post-mortem.
+
 ---
 
 ## 7. Erros a Evitar (Checklist Pré-Trade)
@@ -103,6 +119,12 @@ Se o stop estrutural correto afasta demasiado o R:R, a solução é esperar melh
 - [ ] O stop está além da estrutura, do 0.786 e dos clusters de liquidação (≥ 2× ATR 1h quando aplicável), e não colado a um Golden Pocket?
 - [ ] Funding, OI, CVD e liquidez do book foram cruzados, e há evento macro na janela?
 - [ ] Risco em $ / R definido, T1 com parcial 50% + BE, R:R líquido ≥ 1,5 (T1) e ≥ 2,5 (T2), e a entrada não está a perseguir o preço?
+- [ ] Se for bounce contra-tendência: há plano de realização proativa em impulsos de LTF e antes de janelas macro (regra 6.5)?
+
+**Checklist Pós-Saída**
+
+- [ ] Posição fechada e todas as ordens limite escalonadas da ideia canceladas (0 ordens órfãs, regra 6.6)?
+- [ ] Post-mortem registado em `playbooks/trade-journal.md` com resultado em $ e em R?
 
 ---
 
@@ -110,4 +132,5 @@ Se o stop estrutural correto afasta demasiado o R:R, a solução é esperar melh
 
 | Versão | Data | Alteração | Origem |
 |---|---|---|---|
-| 1.0 | 2026-12-18 | Criação do playbook com regras iniciais de estrutura, padrão "2 Shots", stops vs clusters, confluência perps, macro, sizing e checklist. | Setup BTC Long contra-tendência (ver `trade-journal.md` #001, em curso) |
+| 1.0 | 2026-12-18 | Criação do playbook com regras iniciais de estrutura, padrão "2 Shots", stops vs clusters, confluência perps, macro, sizing e checklist. | Setup BTC Long contra-tendência (ver `trade-journal.md` #001) |
+| 1.1 | 2026-12-18 | Novas regras 2.5 (divisão de risco "2 Shots" absorve o stop-out precoce), 6.5 (realização de lucro em bounces contra-tendência, sobretudo antes de janelas macro) e 6.6 (higiene pós-saída: 0 ordens órfãs); checklist pós-saída. | Post-mortem final do trade #001 (BTC Long "2 Shots", fechado WIN) |
