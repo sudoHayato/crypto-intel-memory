@@ -1,6 +1,6 @@
 # Playbook de Perps — Manual da Mesa
 
-**Versão:** 1.1 · **Data:** 2026-12-18
+**Versão:** 1.2 · **Data:** 2026-12-18
 **Dono:** Chief Analyst (curadoria) · **Leitores:** todos os especialistas, antes de validar qualquer setup.
 **Âmbito:** perps na Hyperliquid (BTC, ETH, SOL, HYPE e maiores movers). Documento vivo: cresce com cada post-mortem de `playbooks/trade-journal.md`.
 
@@ -110,6 +110,16 @@ Enquanto a estrutura HTF continuar bearish (preço abaixo do VAH macro, POC macr
 **Regra 6.6 — Higiene pós-saída.** *(v1.1, trade #001)*
 Depois de fechar uma posição (TP, SL ou manual), verificar sempre na venue que **não ficam ordens limite escalonadas órfãs** da mesma ideia. Uma ordem órfã pode abrir uma nova posição sem gestão. Registar "0 ordens órfãs" no post-mortem.
 
+### Gestão de lucros — Regra 50/50
+
+**Regra 6.7 — Divisão de lucros realizados 50/50 (compounding + acumulação de HYPE).** *(v1.2)*
+- Acima da banca base de trading, os lucros líquidos realizados vão-se acumulando até formarem blocos práticos (dimensão suficiente para evitar fricção e taxas em compras minúsculas).
+- Cada bloco atingido é dividido **50/50**:
+  - **50% permanece na banca de trading:** compounding, que faz crescer o tamanho das posições de forma controlada, e almofada de drawdown face a sequências de stops.
+  - **50% é convertido em HYPE spot e colocado em staking nativo:** DCA disciplinado com lucros realizados, yield diário com auto-compound e progressão para os patamares de desconto nas fees de perps/spot, a começar em >10 HYPE = 5%.
+- A banca base nunca é usada para a conversão em HYPE; só o lucro realizado acima dela entra na divisão.
+- Após a divisão, registar no post-mortem que o bloco foi distribuído (sem valores pessoais).
+
 ---
 
 ## 7. Erros a Evitar (Checklist Pré-Trade)
@@ -125,6 +135,7 @@ Depois de fechar uma posição (TP, SL ou manual), verificar sempre na venue que
 
 - [ ] Posição fechada e todas as ordens limite escalonadas da ideia canceladas (0 ordens órfãs, regra 6.6)?
 - [ ] Post-mortem registado em `playbooks/trade-journal.md` com resultado em $ e em R?
+- [ ] Os lucros líquidos realizados ultrapassaram o próximo bloco de divisão para a varredura 50/50 banca/HYPE em staking (regra 6.7)?
 
 ---
 
@@ -134,3 +145,4 @@ Depois de fechar uma posição (TP, SL ou manual), verificar sempre na venue que
 |---|---|---|---|
 | 1.0 | 2026-12-18 | Criação do playbook com regras iniciais de estrutura, padrão "2 Shots", stops vs clusters, confluência perps, macro, sizing e checklist. | Setup BTC Long contra-tendência (ver `trade-journal.md` #001) |
 | 1.1 | 2026-12-18 | Novas regras 2.5 (divisão de risco "2 Shots" absorve o stop-out precoce), 6.5 (realização de lucro em bounces contra-tendência, sobretudo antes de janelas macro) e 6.6 (higiene pós-saída: 0 ordens órfãs); checklist pós-saída. | Post-mortem final do trade #001 (BTC Long "2 Shots", fechado WIN) |
+| 1.2 | 2026-12-18 | Nova regra 6.7 (gestão de lucros — divisão 50/50 entre compounding da banca e HYPE em staking nativo); verificação do bloco de divisão na checklist pós-saída. | Aprovação da regra de distribuição de lucros pela mesa |
