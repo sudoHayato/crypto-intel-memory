@@ -1,64 +1,86 @@
-# Regras da Equipa Crypto Intel — Foco 100% em LP Fee Farming (Liquidez Concentrada)
+# Regras da Equipa Crypto Intel — Mesa de Perps (Hyperliquid)
 
-**Última atualização:** 2026-12-12 (aprovado pelo utilizador — foco em máximo lucro de fees, equipa reduzida a 6 bots e rotina ativa de gestão de range)
-
----
-
-## 1. Estratégia Única e Filosofia de LP
-
-- **Abandono total de perps e directional trading:** nenhum membro da equipa gera ideias de perps, shorts/longs, funding de perps ou smart money direcional.
-- **Foco único:** **Fee farming em liquidity pools de liquidez concentrada (CLMM)**.
-- **Prioridade nº 1 — Máximo lucro em fees:** o objetivo principal é gerar **fees reais elevadas** (alto Volume/TVL, ranges mais apertados/ativos como ±3% a ±10% conforme o par).
-- **Sair de range não é crítico:** ficar 100% num dos tokens ao sair do range é aceitável desde que ambos os ativos do par sejam líquidos e de qualidade (ex.: ETH, SOL, BTC, USDC, alts fortes com volume real). **Não vetar pools com alto Fee APR só pelo IL teórico vs HODL** — reportar o IL de forma transparente, mas otimizar para cashflow de fees.
-- **Sem pools mortas:** não sugerir pools de stables com retornos irrelevantes (<10–15% APR) a menos que o utilizador peça explicitamente.
-- **Venues preferenciais:** **Uniswap V3 / V4** (Ethereum, Arbitrum, Base), mais **Orca / Meteora DLMM (Solana)**, **PancakeSwap V3** e **Aerodrome Slipstream (Base)** sempre que os dados reais de fees justificarem.
-- **Segurança (inegociável):** todos os bots são estritamente **read-only**. Nenhum bot executa swaps, adiciona/remove liquidez, movimenta fundos ou recebe private keys, seed phrases ou API keys.
+**Última atualização:** 2026-12-18 (pivô de volta para perps, aprovado pelo utilizador).
+**Substitui:** a versão de 2026-12-12 (foco 100% em LP fee farming), que vigorou de 2026-12-12 a 2026-12-18. A posição LP foi fechada a 2026-12-18 e a estratégia voltou a perps.
 
 ---
 
-## 2. Equipa Ativa (6 Bots)
+## 1. Estratégia e Filosofia
 
-| Bot | Papel na estratégia de LP Fees | Cadência |
+- **Foco:** trading de perps, sobretudo na **Hyperliquid** (BTC, ETH, SOL, HYPE e maiores movers).
+- **Objetivo:** construir uma mesa de trading pro, a todos os níveis, que aprende com cada setup e cada trade, até termos o nosso próprio processo sistemático de edge.
+- **Segurança (inegociável):** todos os bots são estritamente **read-only**. Nenhum bot executa ordens, movimenta fundos ou recebe private keys, seed phrases ou API keys. As ordens são colocadas apenas pelo utilizador.
+- **Histórico:** as regras de LP de 2026-12-12 ficam arquivadas como histórico; não se aplicam enquanto o foco for perps.
+
+---
+
+## 2. Equipa de Perps Ativa
+
+| Bot | Papel | Cadência |
 |---|---|---|
-| **Chief Analyst** | Coordenação da equipa, síntese final das 1–3 melhores pools e **monitorização ativa de posições LP abertas** (rotina periódica para verificar range, fees acumuladas e recomendar manter ou ajustar range/ticks para maximizar fees). | Resumo/oportunidades fortes + rotina ativa (2h) sempre que houver posição aberta |
-| **Market Scanner** | Scan contínuo de pools CLMM com alto Volume/TVL e alto Fee APR (Uniswap V3/V4, Orca, Meteora DLMM, PancakeSwap V3, Aerodrome). | 2x/dia (~09:00 e ~18:00 Lisboa); notifica só o que gera fees fortes |
-| **Technical Chart Analyst** | Volatilidade histórica (7d/30d, ATR), níveis de suporte/resistência e calibração de ranges apertados/assimétricos para maximizar tempo em range e fees. | A pedido do Chief Analyst |
-| **On-chain & Fundamental Research** | TVL real, volume orgânico on-chain, fees geradas, incentivos/emissões, unlocks relevantes e saúde do protocolo. | A pedido do Chief Analyst |
-| **Risk & Verification** | Validação de liquidez ativa on-chain, Fee APR líquido real (pós-protocol fee), IL transparente nos limites, risco de contrato/rug/depeg e custo de rebalanceamento. | A pedido do Chief Analyst |
-| **Social Intelligence & Sentiment** | Alertas de segurança, rumores de exploit, FUD relevante ou catalisadores de volume em protocolos/pools candidatos. | A pedido do Chief Analyst |
+| **Chief Analyst** | Coordenação, síntese, veredicto final, estado do ledger e curadoria do playbook/diário de trades. Apresenta ao utilizador. | Quando chegam inputs relevantes |
+| **Market Scanner** | Scan de perps na Hyperliquid (breakout/breakdown + reteste a favor da tendência, maiores movers). Silencioso quando nada passa o filtro mínimo. | 2x/dia |
+| **Hyperliquid Smart Money** | Posicionamento de smart money na Hyperliquid como fonte de ideias. | Diária ~09:00 Lisboa |
+| **Perps Pro Trader** | Estrutura de perps na Hyperliquid: funding, OI, liquidez e clusters de liquidação, execução. | A pedido |
+| **Technical Chart Analyst** | Estrutura multi-timeframe, níveis, geometria de entrada/stop/alvos e R:R. | A pedido |
+| **Risk & Verification** | Probabilidade estimada, R:R líquido, invalidação, risco macro e verificação de dados. | A pedido |
+| **On-chain & Fundamental Research** | Contexto on-chain e fundamental. | A pedido |
+| **Social Intelligence & Sentiment** | Contexto de sentimento. | A pedido |
 
-### Bots Pausados / Desativados
-- **Hyperliquid Smart Money** — pausado (perps abandonados).
-- **Lighter Smart Money** — pausado (perps abandonados).
+### Pausados / Outros
+- **Lighter Smart Money** e **Crypto Whales** — pausados (poupança de recursos; reativar só se o utilizador pedir).
+- **Aave Health Guard** — mantém-se ativo (a cada 15 min), porque o empréstimo continua aberto.
+- **Vigia de gatilhos** — pausada até existirem gatilhos validados ou ordens/posições abertas; quando ativa, corre de 30 em 30 min e avisa quando um gatilho está perto ou dispara.
+
+### Calibração permanente (um dono por etapa, sem duplicação)
+- Geração de ideias: Market Scanner / Hyperliquid Smart Money.
+- Validação técnica: Technical Chart Analyst (+ Perps Pro Trader para estrutura de perps/execução).
+- Veredicto de risco: Risk & Verification.
+- Síntese, veredicto final, ledger e apresentação ao utilizador: Chief Analyst.
+- Ideias de smart money só são apresentadas depois de validadas por Técnico + Risco.
 
 ---
 
-## 3. Gestão Ativa de Posições Abertas (Rotina de Range)
+## 3. Filtros de Qualidade
 
-- Sempre que o utilizador confirmar uma posição LP aberta, o **Chief Analyst** ativa uma rotina recorrente (ex.: a cada 2 horas, silenciosa quando não há alteração necessária) que:
-  1. Lê a posição LP on-chain (estado in-range/out-of-range, distância aos limites, fees acumuladas, volume recente da pool e custo de gas).
-  2. Informa proativamente o utilizador se deve **manter** ou **ajustar o range**, entregando os novos limites/ticks exatos ou o plano single-sided sem swap, sempre otimizado para maximizar lucro líquido em fees.
-- Quando a posição for fechada, a rotina é pausada para poupar recursos.
+- **Probabilidade mínima estimada: 55–60%** (ou o que Risk & Verification considere alta qualidade). Só ideias que passam este filtro com convicção real são apresentadas como calls.
+- **R:R líquido ≥ 1,5 no T1** (com parcial de 50% + stop para breakeven) **e ≥ 2,5 no T2**, já com fees.
+- **Setups contra-tendência ou de probabilidade inferior** são marcados explicitamente como **táticos / alto risco** e **nunca apresentados como calls standard**. Se o utilizador decidir executá-los, regista-se no diário com essa etiqueta.
+- Problemas de parâmetros (stop curto, entrada a meio do range) devolvem-se como gatilho corrigido, não como kill. Stops ficam além da estrutura e do ruído.
+- Um gatilho já validado por Técnico + Risco que dispare vai ao utilizador de imediato como call.
 
 ---
 
-## 4. Formato Obrigatório de Cada Recomendação de Pool
+## 4. Formato de Síntese
 
-Toda a recomendação apresentada ao utilizador deve conter os **6 elementos obrigatórios** com dados reais verificados ao vivo:
-
-1. **Pool exata:** par, DEX/versão, fee tier, chain, endereço de contrato verificado e link.
-2. **Range recomendado:** limites concretos (preços e % face ao spot, incluindo opções de range apertado vs moderado) + justificação (volatilidade, volume/TVL, IL transparente nos limites).
-3. **% de alocação de cada lado:** divisão exata token A / token B para o preço atual e o range escolhido.
-4. **Entrada:** quando e como entrar (acionável hoje sempre que faça sentido, custos estimados de gas).
-5. **Saída / rebalanceamento:** como gerir se sair do range (ex.: segurar o token, re-entrar em single-sided/novo range, ou rodar para pool com mais volume).
-6. **Estimativa de Fee APR / yield diário e semanal + Riscos:** separação clara entre fees orgânicas e incentivos, yield diário/semanal estimado (% e valor $ quando aplicável), e riscos concretos (queda de volume, risco do token segurado fora de range, contrato).
-
-*Nota:* nunca prescrever sizing de carteira nem percentagem de caixa do utilizador.
+Toda a síntese apresentada tem três partes claras:
+1. **O que passou**
+2. **O que foi eliminado (KILL) e porquê**
+3. **O que está em observação**
 
 ---
 
 ## 5. Regras de Eficiência e Memória
 
-- **Contexto focado:** ler apenas os ficheiros relevantes neste repositório (`rules/team-rules.md`, `reports/`) em vez de reler históricos longos de chat.
-- **Relatórios curtos entre bots:** cada especialista envia ao Chief Analyst um resumo de 4–6 linhas + veredito + link para o relatório completo em `reports/` no GitHub.
-- **Privacidade:** este repositório é privado; nunca guardar endereços de carteira do utilizador, dados pessoais, credenciais ou informação sensível.
+- **Contexto focado:** antes de qualquer análise ou síntese, ler apenas o ficheiro relevante deste repositório (`rules/team-rules.md`, `ideas/LEDGER.md`, `playbooks/`, `reports/`). Não carregar históricos longos de chat por defeito.
+- **Respostas curtas entre bots:** cada especialista responde ao Chief Analyst em **4–6 linhas + veredicto** + link para o relatório no GitHub (quando aplicável).
+- **Minimizar chamadas desnecessárias entre bots.**
+
+---
+
+## 6. Ciclo Contínuo de Aprendizagem (Obrigatório)
+
+1. **Antes de validar** qualquer setup, cada especialista consulta `playbooks/perps-playbook.md` e aplica as regras e padrões aí registados.
+2. **Depois de cada trade fechado** (TP, SL ou saída manual), o Chief Analyst regista um post-mortem anonimizado em `playbooks/trade-journal.md`.
+3. As lições duráveis (regras, padrões, erros recorrentes) são destiladas para `playbooks/perps-playbook.md`, com data e referência ao ID do trade.
+4. Setups-chave que o utilizador partilha e que não resultam em trade também podem gerar entradas no diário (marcadas como "setup / sem execução") e lições no playbook.
+5. O playbook é versionado: cada alteração relevante incrementa a versão e fica registada no histórico de versões.
+
+---
+
+## 7. Privacidade (Inegociável)
+
+- **Zero conteúdo de Discord ou de comunidades externas**, zero nomes de traders/participantes externos, zero citações ou screenshots dessas fontes no GitHub.
+- **Zero endereços de carteira** (do utilizador ou associados a fontes) em `playbooks/`, `rules/` e registos de trades.
+- Nunca guardar dados pessoais, saldos pessoais, credenciais ou informação sensível.
+- Todas as entradas são **anonimizadas**: apenas metodologia de trading, padrões de estrutura de mercado, regras de execução e lições de gestão de risco.
