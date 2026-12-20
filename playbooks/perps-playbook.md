@@ -1,6 +1,6 @@
 # Playbook de Perps — Manual da Mesa
 
-**Versão:** 1.2 · **Data:** 2026-12-18
+**Versão:** 1.3 · **Data:** 2026-12-20
 **Dono:** Chief Analyst (curadoria) · **Leitores:** todos os especialistas, antes de validar qualquer setup.
 **Âmbito:** perps na Hyperliquid (BTC, ETH, SOL, HYPE e maiores movers). Documento vivo: cresce com cada post-mortem de `playbooks/trade-journal.md`.
 
@@ -94,6 +94,19 @@ Se o stop estrutural correto afasta demasiado o R:R, a solução é esperar melh
 
 ---
 
+### Filtros Intermarket — Regime Macro & Força Relativa
+
+**5.A — Filtro de regime USDT.D (compressão & breakout, 4H / 1W)**
+- Usar a dominância do Tether (`USDT.D`) em 4H e 1W como medidor inverso de liquidez e volatilidade macro para perps.
+- Compressão apertada / triângulo simétrico em `USDT.D` = expansão de volatilidade iminente. Antes da resolução: evitar exposição sobredimensionada e stops ultra-apertados; deixar o breakout confirmar a direção macro.
+- **`USDT.D` rompe para CIMA** = regime risk-off / risco de cascata no BTC → cortar ou proteger longs, não apanhar facas a cair.
+- **`USDT.D` rompe para BAIXO** (sobretudo após rejeições com pavio superior no semanal e RSI semanal elevado) = regime risk-on / liquidez a rodar de volta para BTC e alts.
+
+**5.B — Filtro de breakout ETH/BTC & rotação para alts (1W)**
+- Acompanhar `ETH/BTC` no semanal para breakouts de linhas de tendência multi-ano / estrutura.
+- Se `ETH/BTC` rompe para cima **E** o BTC estabiliza (deixa de implodir / comprime de forma construtiva): preferir longs em ETH e alts com força relativa face a BTC, e escalar saídas (parcial no T1 + runner para o T2) em vez de fechar 100% cedo.
+- **Regra de override:** força relativa em `ETH/BTC` NÃO imuniza as alts. Se `USDT.D` rompe forte para cima e o BTC entra em cascata, o risk-off macro prevalece sobre a rotação.
+
 ## 6. Gestão de Posição & Sizing
 
 **Regra 6.1 — Risco definido antes de entrar**, em $ e em R, por tiro e no total.
@@ -146,3 +159,4 @@ Depois de fechar uma posição (TP, SL ou manual), verificar sempre na venue que
 | 1.0 | 2026-12-18 | Criação do playbook com regras iniciais de estrutura, padrão "2 Shots", stops vs clusters, confluência perps, macro, sizing e checklist. | Setup BTC Long contra-tendência (ver `trade-journal.md` #001) |
 | 1.1 | 2026-12-18 | Novas regras 2.5 (divisão de risco "2 Shots" absorve o stop-out precoce), 6.5 (realização de lucro em bounces contra-tendência, sobretudo antes de janelas macro) e 6.6 (higiene pós-saída: 0 ordens órfãs); checklist pós-saída. | Post-mortem final do trade #001 (BTC Long "2 Shots", fechado WIN) |
 | 1.2 | 2026-12-18 | Nova regra 6.7 (gestão de lucros — divisão 50/50 entre compounding da banca e HYPE em staking nativo); verificação do bloco de divisão na checklist pós-saída. | Aprovação da regra de distribuição de lucros pela mesa |
+| 1.3 | 2026-12-20 | Novos filtros intermarket 5.A (regime USDT.D: compressão & breakout 4H/1W) e 5.B (breakout ETH/BTC 1W e rotação para alts, com override macro risk-off). | Revisão macro intermarket da mesa |
