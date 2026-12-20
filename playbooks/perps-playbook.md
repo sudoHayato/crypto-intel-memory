@@ -1,6 +1,6 @@
 # Playbook de Perps — Manual da Mesa
 
-**Versão:** 1.3 · **Data:** 2026-12-20
+**Versão:** 1.4 · **Data:** 2026-12-20
 **Dono:** Chief Analyst (curadoria) · **Leitores:** todos os especialistas, antes de validar qualquer setup.
 **Âmbito:** perps na Hyperliquid (BTC, ETH, SOL, HYPE e maiores movers). Documento vivo: cresce com cada post-mortem de `playbooks/trade-journal.md`.
 
@@ -133,6 +133,14 @@ Depois de fechar uma posição (TP, SL ou manual), verificar sempre na venue que
 - A banca base nunca é usada para a conversão em HYPE; só o lucro realizado acima dela entra na divisão.
 - Após a divisão, registar no post-mortem que o bloco foi distribuído (sem valores pessoais).
 
+### Realização & estrutura de TP *(v1.4)*
+
+**Regra 6.8 — Dias de liquidez fina (fins de semana, feriados, sessões mortas): parcial a ~+1R.** Não esperar o T1 exato; realizar parte a ~+1R e mover o SL para BE. *(trade #002)*
+
+**Regra 6.9 — Definir a estrutura de TP na entrada.** Parcial (T1) + runner (T2) e a passagem do SL para BE ficam decididos e colocados com a entrada, não negociados a meio do trade. T1 abaixo da resistência, não em cima dela. *(trades #002, #003)*
+
+**Regra 6.10 — Entradas por limite no retest em vez de perseguir.** Perseguir destrói o R:R; se o retest não vier, o trade não é feito. *(trade #003)*
+
 ---
 
 ## 7. Erros a Evitar (Checklist Pré-Trade)
@@ -160,3 +168,4 @@ Depois de fechar uma posição (TP, SL ou manual), verificar sempre na venue que
 | 1.1 | 2026-12-18 | Novas regras 2.5 (divisão de risco "2 Shots" absorve o stop-out precoce), 6.5 (realização de lucro em bounces contra-tendência, sobretudo antes de janelas macro) e 6.6 (higiene pós-saída: 0 ordens órfãs); checklist pós-saída. | Post-mortem final do trade #001 (BTC Long "2 Shots", fechado WIN) |
 | 1.2 | 2026-12-18 | Nova regra 6.7 (gestão de lucros — divisão 50/50 entre compounding da banca e HYPE em staking nativo); verificação do bloco de divisão na checklist pós-saída. | Aprovação da regra de distribuição de lucros pela mesa |
 | 1.3 | 2026-12-20 | Novos filtros intermarket 5.A (regime USDT.D: compressão & breakout 4H/1W) e 5.B (breakout ETH/BTC 1W e rotação para alts, com override macro risk-off). | Revisão macro intermarket da mesa |
+| 1.4 | 2026-12-20 | Novas regras 6.8 (parcial a ~+1R em dias de liquidez fina), 6.9 (estrutura de TP/runner definida na entrada; T1 abaixo da resistência) e 6.10 (entradas por limite no retest em vez de perseguir). | Post-mortems dos trades #002 (BTC Long) e #003 (ETH Long) |
