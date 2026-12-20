@@ -74,3 +74,42 @@
   3. Depois de fechar uma posição, confirmar sempre que não ficam ordens limite escalonadas órfãs (regra 6.6).
   4. Registar o risco planeado em $ para permitir o resultado em R.
 - **Lição destilada para o Playbook:** Playbook v1.0 — regras 1.1, 1.2, 2.1–2.4, 3.1, 3.2, 5.1. **Playbook v1.1 — novas regras 2.5, 6.5, 6.6.**
+
+### #002 — 2026-12-20 — BTC LONG (Hyperliquid)
+
+- **ID:** #002
+- **Data:** 2026-12-20 (hora de Lisboa)
+- **Ativo / Venue:** BTC perp / Hyperliquid · 5x cross · 0,00322 BTC
+- **Direção & Tipo:** Long — scalp/intraday
+- **Estado:** **Fechado — saída manual a verde (limite reduce-only) · ≈ +0,18 $ líquidos**
+- **Entrada / SL / TPs:** Long limite **46.450** (maker) · SL **45.770** · T1 **47.677** (50%) · TP **49.000**
+- **Evolução:** máximo de **47.405** (13:00), rejeição na zona 47.300–47.400, flush até **45.936** (14:00), a ~166 $ do SL.
+- **Saída:** limite reduce-only @ **46.520**, executada às 16:09, segundo a regra "sair a verde líquido depois de fees".
+- **Risco em R:** 1R ≈ 2,19 $ (0,00322 × 680)
+- **Resultado em R:** ≈ +0,08R (+0,18 $ líquidos, sem funding)
+- **O que funcionou:** disciplina de saída sem perda depois do flush; SL nunca foi tocado.
+- **O que falhou:** devolveu quase todo o ganho latente (~+1,4R no máximo); T1 ficou demasiado perto/acima da resistência 47,3–47,4k e nunca foi atingido.
+- **Lição destilada para o Playbook:** em dias de liquidez fina, realizar parcial a ~+1R em vez de esperar o T1 exato; T1 abaixo da resistência, não em cima dela (regras 6.8, 6.9).
+
+### #003 — 2026-12-20 — ETH LONG (Hyperliquid)
+
+- **ID:** #003
+- **Data:** 2026-12-20 (hora de Lisboa)
+- **Ativo / Venue:** ETH perp / Hyperliquid · 5x cross · 0,0624 ETH
+- **Direção & Tipo:** Long — retest
+- **Estado:** **Fechado — TP (100%) · ≈ +1,84 $ líquidos**
+- **Entrada / SL / TPs:** Long limite no retest **1.522** (executado 14:52) · SL **1.507** · TP mercado 100% **1.552**
+- **Saída:** **1.552,4** às 18:46
+- **Risco em R:** 1R ≈ 0,94 $
+- **Resultado em R:** ≈ +1,96R (+1,84 $ líquidos)
+- **O que funcionou:** entrada por limite no retest em vez de perseguir o preço manteve o R:R (~2,9R planeado).
+- **O que falhou (processo):** a divisão de TP 50/50 proposta a meio do trade (2.ª metade a 1.565,20) não foi aprovada/aplicada a tempo, por isso fechou 100% no T1. O máximo pós-fecho foi 1.556 — o T2 não foi atingido, pelo que a saída total foi correta desta vez.
+- **Lição destilada para o Playbook:** decidir a estrutura de TP (parcial + runner) na entrada, não a meio do trade; preferir entradas por limite no retest (regras 6.9, 6.10).
+
+### Resumo do dia 2026-12-20
+
+| Trade | Resultado líquido | R |
+|---|---|---|
+| #002 BTC Long | ≈ +0,18 $ | ≈ +0,08R |
+| #003 ETH Long | ≈ +1,84 $ | ≈ +1,96R |
+| **Total (sem funding)** | **≈ +2,02 $** | |
