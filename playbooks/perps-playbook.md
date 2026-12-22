@@ -1,6 +1,6 @@
 # Playbook de Perps — Manual da Mesa
 
-**Versão:** 1.5 · **Data:** 2026-12-22
+**Versão:** 1.6 · **Data:** 2026-12-22
 **Dono:** Chief Analyst (curadoria) · **Leitores:** todos os especialistas, antes de validar qualquer setup.
 **Âmbito:** perps na Hyperliquid (BTC, ETH, SOL, HYPE e maiores movers). Documento vivo: cresce com cada post-mortem de `playbooks/trade-journal.md`.
 
@@ -149,6 +149,10 @@ Depois de fechar uma posição (TP, SL ou manual), verificar sempre na venue que
 
 **Regra 6.14 — Execução decisiva da mesa.** Cada call apresenta uma única recomendação fundamentada em dados, com entrada, stop-loss, take-profit e sizing de risco explícitos — nunca um menu de opções em aberto.
 
+**Regra 6.15 — Invalidação cross-asset e ordens limite pendentes.** Qualquer limite pendente cuja tese dependa de outro ativo não romper um nível-chave (ex.: short em ETH invalidado por BTC > 46k) é cancelado proativamente quando o preço se aproxima do gatilho, ou automaticamente no gatilho. Nunca deixar um limite contra o momentum a descansar dentro de um impulso de breakout. (Origem: #005)
+
+**Regra 6.16 — Empilhamento direcional correlacionado.** Evitar combinar um short ativo com um short limite correlacionado pendente quando um único breakout macro/BTC invalida ambos ao mesmo tempo. Setups correlacionados contam como um único orçamento de risco; cancelar entradas secundárias pendentes antes de o líder quebrar estrutura. (Origem: #004, #005)
+
 ---
 
 ## 7. Erros a Evitar (Checklist Pré-Trade)
@@ -159,6 +163,7 @@ Depois de fechar uma posição (TP, SL ou manual), verificar sempre na venue que
 - [ ] Funding, OI, CVD e liquidez do book foram cruzados, e há evento macro na janela?
 - [ ] Risco em $ / R definido, T1 com parcial 50% + BE, R:R líquido ≥ 1,5 (T1) e ≥ 2,5 (T2), e a entrada não está a perseguir o preço?
 - [ ] Se for bounce contra-tendência: há plano de realização proativa em impulsos de LTF e antes de janelas macro (regra 6.5)?
+- [ ] Há limites pendentes com invalidação noutro ativo ou ideias correlacionadas na mesma direção? Gatilho de cancelamento definido e risco combinado (regras 6.15, 6.16)?
 
 **Checklist Pós-Saída**
 
@@ -178,3 +183,4 @@ Depois de fechar uma posição (TP, SL ou manual), verificar sempre na venue que
 | 1.3 | 2026-12-20 | Novos filtros intermarket 5.A (regime USDT.D: compressão & breakout 4H/1W) e 5.B (breakout ETH/BTC 1W e rotação para alts, com override macro risk-off). | Revisão macro intermarket da mesa |
 | 1.4 | 2026-12-20 | Novas regras 6.8 (parcial a ~+1R em dias de liquidez fina), 6.9 (estrutura de TP/runner definida na entrada; T1 abaixo da resistência) e 6.10 (entradas por limite no retest em vez de perseguir). | Post-mortems dos trades #002 (BTC Long) e #003 (ETH Long) |
 | 1.5 | 2026-12-22 | Novas regras 6.11 (disciplina multi-timeframe: macro vs scalp intraday), 6.12 (delta-hedge tático da exposição DeFi/spot e abate de dívida), 6.13 (ímanes de liquidez HTF/POCs para stress-test do colateral) e 6.14 (execução decisiva: uma call com entrada/SL/TP/sizing). | Síntese de princípios de mesa/hedge |
+| 1.6 | 2026-12-22 | Novas regras 6.15 (invalidação cross-asset: cancelar limites pendentes antes/no gatilho) e 6.16 (empilhamento direcional correlacionado = um único orçamento de risco); item na checklist pré-trade. | Post-mortems dos trades #004 (BTC Short) e #005 (ETH Short) |
