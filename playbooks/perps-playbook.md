@@ -1,6 +1,6 @@
 # Playbook de Perps — Manual da Mesa
 
-**Versão:** 1.6 · **Data:** 2026-12-22
+**Versão:** 1.7 · **Data:** 2026-12-22
 **Dono:** Chief Analyst (curadoria) · **Leitores:** todos os especialistas, antes de validar qualquer setup.
 **Âmbito:** perps na Hyperliquid (BTC, ETH, SOL, HYPE e maiores movers). Documento vivo: cresce com cada post-mortem de `playbooks/trade-journal.md`.
 
@@ -143,7 +143,7 @@ Depois de fechar uma posição (TP, SL ou manual), verificar sempre na venue que
 
 **Regra 6.11 — Disciplina multi-timeframe (macro vs scalp intraday).** Uma divergência de osciladores 1D/1W (RSI/momentum) ou uma inflexão de índices macro (DXY, dominância de stablecoins) nunca invalida uma estrutura de scalp intraday limpa — e um scalp intraday nunca se transforma num hold macro. Cada setup é gerido no seu timeframe: realizar nos alvos intraday planeados e só inverter o bias direcional com quebra estrutural confirmada, nunca com leituras precoces de osciladores.
 
-**Regra 6.12 — Delta-hedge tático da exposição DeFi/spot.** Quando o portfólio carrega exposição líquida longa (spot, colateral de lending ou LP concentrada), priorizar shorts de perps com R:R elevado em resistências-chave como hedge tático. Lucros de perps e fees de LP são canalizados sistematicamente para abater dívida DeFi e alargar a margem de segurança até à liquidação.
+**Regra 6.12 — Separação estrita: perps vs pools/spot/colateral.** Pools LP, spot e colateral Aave são longo prazo; perps são exclusivamente para lucro de curto/médio prazo. Nunca rejeitar, filtrar ou justificar um trade de perps (long ou short) com base em exposição spot, LP ou Aave — cada setup de perps é avaliado apenas pelos seus próprios dados de mercado.
 
 **Regra 6.13 — Ímanes de liquidez HTF e stress-test.** POCs nus semanais/mensais e estruturas descendentes de sweep servem de roteiro macro para stress-testar a saúde do colateral DeFi e planear a gestão de risco. As entradas intraday continuam a ser executadas estritamente por estrutura local, volume, funding e níveis de invalidação definidos.
 
@@ -152,6 +152,10 @@ Depois de fechar uma posição (TP, SL ou manual), verificar sempre na venue que
 **Regra 6.15 — Invalidação cross-asset e ordens limite pendentes.** Qualquer limite pendente cuja tese dependa de outro ativo não romper um nível-chave (ex.: short em ETH invalidado por BTC > 46k) é cancelado proativamente quando o preço se aproxima do gatilho, ou automaticamente no gatilho. Nunca deixar um limite contra o momentum a descansar dentro de um impulso de breakout. (Origem: #005)
 
 **Regra 6.16 — Empilhamento direcional correlacionado.** Evitar combinar um short ativo com um short limite correlacionado pendente quando um único breakout macro/BTC invalida ambos ao mesmo tempo. Setups correlacionados contam como um único orçamento de risco; cancelar entradas secundárias pendentes antes de o líder quebrar estrutura. (Origem: #004, #005)
+
+**Regra 6.17 — Zero bias de ancoragem em posição aberta.** Avaliar sempre qualquer setup contrário ao trade aberto de raiz, como se estivéssemos 100% flat. Nunca usar uma posição aberta como desculpa para descartar um setup oposto mais limpo; se o setup contrário tiver melhor estrutura/R:R, fechar ou virar.
+
+**Regra 6.18 — Respeitar entradas na base com invalidação curta.** Não matar uma entrada limpa em base/higher-low com stop curto e R:R forte só por existir uma resistência local acima — esperar por "confirmação" cara depois do breakout destrói o R:R e deixa-nos presos do lado errado do impulso.
 
 ---
 
@@ -184,3 +188,4 @@ Depois de fechar uma posição (TP, SL ou manual), verificar sempre na venue que
 | 1.4 | 2026-12-20 | Novas regras 6.8 (parcial a ~+1R em dias de liquidez fina), 6.9 (estrutura de TP/runner definida na entrada; T1 abaixo da resistência) e 6.10 (entradas por limite no retest em vez de perseguir). | Post-mortems dos trades #002 (BTC Long) e #003 (ETH Long) |
 | 1.5 | 2026-12-22 | Novas regras 6.11 (disciplina multi-timeframe: macro vs scalp intraday), 6.12 (delta-hedge tático da exposição DeFi/spot e abate de dívida), 6.13 (ímanes de liquidez HTF/POCs para stress-test do colateral) e 6.14 (execução decisiva: uma call com entrada/SL/TP/sizing). | Síntese de princípios de mesa/hedge |
 | 1.6 | 2026-12-22 | Novas regras 6.15 (invalidação cross-asset: cancelar limites pendentes antes/no gatilho) e 6.16 (empilhamento direcional correlacionado = um único orçamento de risco); item na checklist pré-trade. | Post-mortems dos trades #004 (BTC Short) e #005 (ETH Short) |
+| 1.7 | 2026-12-22 | Regra 6.12 reescrita (separação estrita perps vs pools LP/spot/colateral, substitui o delta-hedge tático); novas regras 6.17 (zero bias de ancoragem em posição aberta) e 6.18 (respeitar entradas na base com invalidação curta). | Correções da mesa e revisão de um setup long rejeitado |
