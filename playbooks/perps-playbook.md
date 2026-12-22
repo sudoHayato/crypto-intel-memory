@@ -1,6 +1,6 @@
 # Playbook de Perps — Manual da Mesa
 
-**Versão:** 1.4 · **Data:** 2026-12-20
+**Versão:** 1.5 · **Data:** 2026-12-22
 **Dono:** Chief Analyst (curadoria) · **Leitores:** todos os especialistas, antes de validar qualquer setup.
 **Âmbito:** perps na Hyperliquid (BTC, ETH, SOL, HYPE e maiores movers). Documento vivo: cresce com cada post-mortem de `playbooks/trade-journal.md`.
 
@@ -141,6 +141,14 @@ Depois de fechar uma posição (TP, SL ou manual), verificar sempre na venue que
 
 **Regra 6.10 — Entradas por limite no retest em vez de perseguir.** Perseguir destrói o R:R; se o retest não vier, o trade não é feito. *(trade #003)*
 
+**Regra 6.11 — Disciplina multi-timeframe (macro vs scalp intraday).** Uma divergência de osciladores 1D/1W (RSI/momentum) ou uma inflexão de índices macro (DXY, dominância de stablecoins) nunca invalida uma estrutura de scalp intraday limpa — e um scalp intraday nunca se transforma num hold macro. Cada setup é gerido no seu timeframe: realizar nos alvos intraday planeados e só inverter o bias direcional com quebra estrutural confirmada, nunca com leituras precoces de osciladores.
+
+**Regra 6.12 — Delta-hedge tático da exposição DeFi/spot.** Quando o portfólio carrega exposição líquida longa (spot, colateral de lending ou LP concentrada), priorizar shorts de perps com R:R elevado em resistências-chave como hedge tático. Lucros de perps e fees de LP são canalizados sistematicamente para abater dívida DeFi e alargar a margem de segurança até à liquidação.
+
+**Regra 6.13 — Ímanes de liquidez HTF e stress-test.** POCs nus semanais/mensais e estruturas descendentes de sweep servem de roteiro macro para stress-testar a saúde do colateral DeFi e planear a gestão de risco. As entradas intraday continuam a ser executadas estritamente por estrutura local, volume, funding e níveis de invalidação definidos.
+
+**Regra 6.14 — Execução decisiva da mesa.** Cada call apresenta uma única recomendação fundamentada em dados, com entrada, stop-loss, take-profit e sizing de risco explícitos — nunca um menu de opções em aberto.
+
 ---
 
 ## 7. Erros a Evitar (Checklist Pré-Trade)
@@ -169,3 +177,4 @@ Depois de fechar uma posição (TP, SL ou manual), verificar sempre na venue que
 | 1.2 | 2026-12-18 | Nova regra 6.7 (gestão de lucros — divisão 50/50 entre compounding da banca e HYPE em staking nativo); verificação do bloco de divisão na checklist pós-saída. | Aprovação da regra de distribuição de lucros pela mesa |
 | 1.3 | 2026-12-20 | Novos filtros intermarket 5.A (regime USDT.D: compressão & breakout 4H/1W) e 5.B (breakout ETH/BTC 1W e rotação para alts, com override macro risk-off). | Revisão macro intermarket da mesa |
 | 1.4 | 2026-12-20 | Novas regras 6.8 (parcial a ~+1R em dias de liquidez fina), 6.9 (estrutura de TP/runner definida na entrada; T1 abaixo da resistência) e 6.10 (entradas por limite no retest em vez de perseguir). | Post-mortems dos trades #002 (BTC Long) e #003 (ETH Long) |
+| 1.5 | 2026-12-22 | Novas regras 6.11 (disciplina multi-timeframe: macro vs scalp intraday), 6.12 (delta-hedge tático da exposição DeFi/spot e abate de dívida), 6.13 (ímanes de liquidez HTF/POCs para stress-test do colateral) e 6.14 (execução decisiva: uma call com entrada/SL/TP/sizing). | Síntese de princípios de mesa/hedge |
