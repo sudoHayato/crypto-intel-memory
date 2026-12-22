@@ -113,3 +113,49 @@
 | #002 BTC Long | ≈ +0,18 $ | ≈ +0,08R |
 | #003 ETH Long | ≈ +1,84 $ | ≈ +1,96R |
 | **Total (sem funding)** | **≈ +2,02 $** | |
+
+### #004 — 2026-12-22 — BTC SHORT (Hyperliquid)
+
+- **ID:** #004
+- **Data:** 2026-12-22 (hora de Lisboa)
+- **Ativo / Venue:** BTC perp / Hyperliquid · 3x isolada
+- **Direção & Tipo:** Short — continuação bearish
+- **Estado:** **Fechado — SL · LOSS**
+- **Entrada / SL / TPs:** Short a mercado **45.502** (11:29) · SL **45.950** · TP **44.400**
+- **Gestão:** gatilho de auto-breakeven a ≤ **44.950** (SL para 45.450) — nunca atingido; o preço inverteu e rompeu acima de **46.000**.
+- **Saída:** SL executado a **45.971** às 20:26 (slippage face ao gatilho de 45.950)
+- **Risco em R:** 1R = distância entrada → SL planeada (valores em $ omitidos por privacidade)
+- **Resultado em R:** ≈ −1,05R bruto · ≈ −1,09R líquido (fees + slippage)
+- **O que funcionou:** SL disciplinado e respeitado — perda contida em ~1R.
+- **O que falhou:** short perto do suporte do range antes de a continuação em baixa estar confirmada.
+- **Lição destilada para o Playbook:** não shortar o fundo do range sem quebra confirmada; tratar ideias correlacionadas como um único orçamento de risco (regra 6.16).
+
+### #005 — 2026-12-22 — ETH SHORT limite (Hyperliquid)
+
+- **ID:** #005
+- **Data:** 2026-12-22 (hora de Lisboa)
+- **Ativo / Venue:** ETH perp / Hyperliquid · 3x isolada
+- **Direção & Tipo:** Short — limite em resistência (invalidação dependente do BTC)
+- **Estado:** **Fechado — SL · LOSS**
+- **Entrada / SL / TPs:** Short limite **1.493,80** (executado 20:26) · SL **1.523** · TP **1.428**
+- **Contexto da execução:** o limite foi preenchido exatamente no impulso de breakout do BTC acima de 46.000 — o mesmo impulso que parou o #004. O plano previa cancelar este limite se o BTC rompesse 46.000.
+- **Saída:** SL executado a **1.525,10** às 20:41
+- **Risco em R:** 1R = distância entrada → SL planeada (valores em $ omitidos por privacidade)
+- **Resultado em R:** ≈ −1,07R bruto · ≈ −1,10R líquido (fees + slippage)
+- **O que funcionou:** SL ativo desde a entrada — perda limitada a ~1R.
+- **O que falhou (processo):** falha de invalidação cross-asset — o limite ficou a descansar contra o momentum e foi preenchido no pico do breakout, seguindo direto para o SL.
+- **Lição destilada para o Playbook:** cancelar proativamente limites cuja tese depende de outro ativo antes/no gatilho (regras 6.15, 6.16).
+
+### Resumo do dia 2026-12-22
+
+| Trade | Resultado | R (líquido) |
+|---|---|---|
+| #004 BTC Short | LOSS (SL) | ≈ −1,09R |
+| #005 ETH Short | LOSS (SL) | ≈ −1,10R |
+| **Total** | | **≈ −2,19R** |
+
+### Estatística acumulada
+
+| Trades fechados | Wins | Losses | Win-rate |
+|---|---|---|---|
+| 5 (#001–#005) | 3 | 2 | 60% (3/5) |
