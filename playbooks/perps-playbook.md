@@ -1,6 +1,6 @@
 # Playbook de Perps — Manual da Mesa
 
-**Versão:** 1.7 · **Data:** 2026-12-22
+**Versão:** 1.8 · **Data:** 2026-12-23
 **Dono:** Chief Analyst (curadoria) · **Leitores:** todos os especialistas, antes de validar qualquer setup.
 **Âmbito:** perps na Hyperliquid (BTC, ETH, SOL, HYPE e maiores movers). Documento vivo: cresce com cada post-mortem de `playbooks/trade-journal.md`.
 
@@ -157,6 +157,12 @@ Depois de fechar uma posição (TP, SL ou manual), verificar sempre na venue que
 
 **Regra 6.18 — Respeitar entradas na base com invalidação curta.** Não matar uma entrada limpa em base/higher-low com stop curto e R:R forte só por existir uma resistência local acima — esperar por "confirmação" cara depois do breakout destrói o R:R e deixa-nos presos do lado errado do impulso.
 
+**Regra 6.19 — Reteste de oferta/FVG vs pausas de bid em LTF (não passar shorts cedo demais).** Não rejeitar um short limpo no reteste de oferta/FVG com invalidação curta (< 1%) só porque as velas de LTF pausam em bids locais. Pausas logo abaixo de resistência/oferta são frequentemente distribuição e acumulação de liquidez antes de um long squeeze, não força compradora confirmada.
+
+**Regra 6.20 — Precisão na entrada no extremo & trailing stop cedo.** Entrar no extremo do sweep ou do reteste de oferta com invalidação curta (~0,5%–1%) permite mover o stop para lucro (trailing) mal a estrutura quebra, mantendo alvos realistas na origem do impulso / bolsa de liquidez da procura, em vez de segurar à espera de um colapso total da tendência.
+
+**Regra 6.21 — Gestão do flush de long squeeze em zonas de procura.** Em long squeezes macro ou pós-impulso, esperar V-reversals bruscos assim que os stops de longs alavancados são varridos até à zona de procura. Tirar parcial e mover o SL para breakeven no limite da zona de procura, em vez de perseguir continuação até ao fundo do flush.
+
 ---
 
 ## 7. Erros a Evitar (Checklist Pré-Trade)
@@ -189,3 +195,4 @@ Depois de fechar uma posição (TP, SL ou manual), verificar sempre na venue que
 | 1.5 | 2026-12-22 | Novas regras 6.11 (disciplina multi-timeframe: macro vs scalp intraday), 6.12 (delta-hedge tático da exposição DeFi/spot e abate de dívida), 6.13 (ímanes de liquidez HTF/POCs para stress-test do colateral) e 6.14 (execução decisiva: uma call com entrada/SL/TP/sizing). | Síntese de princípios de mesa/hedge |
 | 1.6 | 2026-12-22 | Novas regras 6.15 (invalidação cross-asset: cancelar limites pendentes antes/no gatilho) e 6.16 (empilhamento direcional correlacionado = um único orçamento de risco); item na checklist pré-trade. | Post-mortems dos trades #004 (BTC Short) e #005 (ETH Short) |
 | 1.7 | 2026-12-22 | Regra 6.12 reescrita (separação estrita perps vs pools LP/spot/colateral, substitui o delta-hedge tático); novas regras 6.17 (zero bias de ancoragem em posição aberta) e 6.18 (respeitar entradas na base com invalidação curta). | Correções da mesa e revisão de um setup long rejeitado |
+| 1.8 | 2026-12-23 | Novas regras 6.19 (reteste de oferta/FVG vs pausas de bid em LTF), 6.20 (entrada no extremo & trailing stop cedo) e 6.21 (gestão do flush de long squeeze em zonas de procura). | Revisão de setups short (BTC e XRP) |
